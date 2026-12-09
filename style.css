@@ -1434,7 +1434,7 @@ body.light-mode .last-updated {
     }
 
     .share-btn.shifted {
-        bottom: 76px;
+        bottom: 92px !important;
     }
 
     .back-to-top {
@@ -1636,7 +1636,7 @@ body.light-mode .toast {
         width: 44px;
         height: 44px;
         font-size: 1.1rem;
-        bottom: 20px;
+        bottom: 32px;
         right: 20px;
     }
 }
@@ -1790,7 +1790,7 @@ body.light-mode .project-card {
 }
 
 .beez-mark strong span { 
-  color: #8be7c8; 
+  color: #edf70b; 
 }
 
 .abstract-icon {
@@ -1812,7 +1812,7 @@ body.light-mode .project-card {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  color: var(--accent, var(--primary));
+  color:  var(--primary);
   font-size: .85rem;
   font-family: 'DM Mono', monospace;
   letter-spacing: .1em;
@@ -1845,7 +1845,7 @@ body.light-mode .project-info h3 {
   border-top: 1px solid var(--line, rgba(255, 255, 255, 0.04));
   font-size: .9rem;
   font-weight: 800;
-  color: var(--accent, var(--primary));
+  color:  var(--primary);
 }
 
 .project-result i { 
@@ -1858,7 +1858,7 @@ body.light-mode .project-info h3 {
   gap: 8px;
   margin-top: 17px;
   font-size: .78rem;
-  color: var(--accent, var(--primary));
+  color:  var(--primary);
   font-weight: 800;
   text-decoration: none;
 }
@@ -1965,8 +1965,8 @@ body.light-mode .interest-row > div{
     right: 25px;
     background: linear-gradient(135deg, #6366f1, #3b82f6);
     box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
-    width: auto;
-    min-width: 48px;
+    
+    width: 48px;
     padding: 0 14px;
     gap: 8px;
     border-radius: 14px;
@@ -2420,7 +2420,7 @@ body.light-mode #chat-input {
     }
 
     .chat-btn.shifted {
-        bottom: 192px;
+        bottom: 212px;
     }
 
     .chat-btn-label {
@@ -2444,7 +2444,7 @@ body.light-mode #chat-input {
     }
 
     .cv-btn.shifted {
-        bottom: 132px;
+        bottom: 152px;
     }
 }
 
