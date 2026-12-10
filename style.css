@@ -628,6 +628,73 @@ body.light-mode .skill-category h3 {
     gap: 1.2rem;
 }
 
+#skills .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px
+}
+
+
+#skills .expertise-grid .expertise-card {
+    padding: 27px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    transition: transform .25s,border-color .25s
+}
+
+#skills .expertise-grid .expertise-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb,var(--primary) 45%,var(--line))
+}
+
+#skills .expertise-grid .expertise-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb,var(--primary) 12%,transparent);
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 19px
+}
+
+#skills .expertise-grid .expertise-card h3 {
+    font-size: 1.05rem
+}
+
+#skills .expertise-grid .expertise-card p {
+    font-size: .82rem;
+    color: var(--muted);
+    margin: 7px 0 18px
+}
+
+#skills .expertise-grid .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px
+}
+
+#skills .expertise-grid .tag-list span {
+    
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: color-mix(in srgb,var(--panel-2) 80%,transparent)
+}
+
+#skills .expertise-grid i {
+    font-size: 20px;
+    
+}
+@media (max-width: 680px) {
+    #skills .expertise-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
 .skill-card {
     background: var(--light-dark);
     padding: 1.3rem 1.4rem;
