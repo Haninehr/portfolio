@@ -3,7 +3,8 @@ const typingPhrases = [
     "Master's graduate in Computer Science • University of Algiers",
     "Exploring digital assets, blockchain, and financial tech",
     "Startup Project, Beez AI for Beehive Management",
-    "ProtoMarket II National Winner"
+    "ProtoMarket II National Winner",
+    "Economic Enterprise Project Certificate Holder (Decree 1275)"
 ];
 let phraseIndex = 0;
 let charIndex = 0;
