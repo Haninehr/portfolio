@@ -3431,3 +3431,145 @@ body.light-mode .icv-edu-school {
         color: #047857 !important;
     }
 }
+
+
+/* ==================== ACHIEVEMENT HOVER IMAGE ==================== */
+.icv-achievement-item {
+    position: relative;
+    cursor: help;
+}
+
+/* Invisible bridge to prevent hover flicker when moving mouse to the image */
+.icv-achievement-item::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 15px; 
+}
+
+.icv-achievement-img-wrap {
+    position: absolute;
+    bottom: 50%;
+    left: 0;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    transform: translateY(-4px);
+    pointer-events: none;
+}
+
+.icv-achievements.show-certs .icv-achievement-item:hover .icv-achievement-img-wrap {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.icv-achievement-img {
+    width: 320px; /* Adjust width as needed */
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #fff;
+    pointer-events: auto; 
+}
+
+body.light-mode .icv-achievement-img {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+
+
+/* ==================== CERTIFICATE TOGGLE BUTTON ==================== */
+.icv-section-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.icv-section-heading-row .icv-section-heading {
+    margin: 0;
+}
+
+.icv-cert-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--primary);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.icv-cert-toggle:hover {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.4);
+    transform: translateY(-1px);
+}
+
+.icv-cert-toggle.is-active {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #07b41e;
+}
+
+.icv-cert-toggle:not(.is-active) {
+    background: rgba(148, 163, 184, 0.08);
+    border-color: rgba(148, 163, 184, 0.25);
+    color: var(--gray);
+}
+
+.icv-cert-toggle:not(.is-active):hover {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--text);
+}
+
+body.light-mode .icv-cert-toggle:not(.is-active) {
+    background: rgba(100, 116, 139, 0.08);
+    border-color: rgba(100, 116, 139, 0.25);
+    color: var(--gray-light);
+}
+
+.icv-cert-toggle i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.icv-cert-toggle:hover i {
+    transform: scale(1.15);
+}
+
+.icv-cert-toggle.is-active i.fa-certificate {
+    color: #07b41e;
+    filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.4));
+}
+
+/* Hide the label on very small screens to save space */
+@media (max-width: 480px) {
+    .icv-cert-toggle-label {
+        display: none;
+    }
+    .icv-cert-toggle {
+        padding: 0.4rem 0.6rem;
+    }
+}
+
+@media (max-width: 680px) {
+
+    .icv-achievement-img{
+        width: 220px;
+    }
+}

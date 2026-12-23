@@ -345,13 +345,13 @@ if (downloadQrBtn) {
     const ACHIEVEMENTS = [
         { title: "Master\u2019s Degree (M2):", text: "Graduated with an overall average of <strong>17.04/20</strong>." },
         { title: "Master\u2019s Final Year Project:", text: "Awarded <strong>19.5/20</strong> for the development of the <strong>Beez AI</strong> intelligent beekeeping ecosystem." },
-        { title: "Innovative Startup Label:", text: "Granted official startup project status under Ministerial Decree No. 1275 (\u201cAn Innovation Patent / A Startup Diploma\u201d) for the <strong>Beez AI</strong> project." },
-        { title: "Protomarket Competition \u2013 2nd Edition:", text: "Winner for the <strong>Beez AI</strong> project in the second edition of the Protomarket national competition." }
+        { title: "Innovative Startup Label:", text: "Granted official startup project status under Ministerial Decree No. 1275 (\u201cAn Innovation Patent / A Startup Diploma\u201d) for the <strong>Beez AI</strong> project." ,image: "./assets/certificate-startup.png"},
+        { title: "Protomarket Competition \u2013 2nd Edition:", text: "Winner for the <strong>Beez AI</strong> project in the second edition of the Protomarket national competition." , image: "./assets/certificate-protomarket.jpeg"}
     ];
 
     const LANGUAGES = [
         { name: "Arabic", level: "Native", bars: 5 },
-        { name: "English", level: "Fluent", bars: 5 },
+        { name: "English", level: "Fluent", bars: 4 },
         { name: "French", level: "Advanced", bars: 4 }
     ];
 
@@ -483,6 +483,8 @@ if (downloadQrBtn) {
         "3d-renderer": false
     };
 
+    let showCertificates = true; // 👈 Toggle state for certificate previews
+
     function esc(s) {
         return String(s)
             .replace(/&/g, "&amp;")
@@ -526,9 +528,22 @@ if (downloadQrBtn) {
                 </div>
             </div>
             <div class="icv-block">
-                <h4 class="icv-section-heading">Achievements</h4>
-                <ul class="icv-list">${ACHIEVEMENTS.map((a) => `<li><span><strong>${esc(a.title)}</strong> ${a.text}</span></li>`).join("")}</ul>
-            </div>
+    <div class="icv-section-heading-row">
+        <h4 class="icv-section-heading">Achievements</h4>
+        <button type="button" class="icv-cert-toggle ${showCertificates ? 'is-active' : ''}" id="icv-cert-toggle" title="${showCertificates ? 'Hide certificate previews' : 'Show certificate previews'}" aria-pressed="${showCertificates}">
+            <i class="fas ${showCertificates ? 'fa-certificate' : 'fa-eye-slash'}"></i>
+            <span class="icv-cert-toggle-label">${showCertificates ? 'Certificates on' : 'Certificates off'}</span>
+        </button>
+    </div>
+    <ul class="icv-list icv-achievements ${showCertificates ? 'show-certs' : ''}">${ACHIEVEMENTS.map((a) => {
+        let content = `<span><strong>${esc(a.title)}</strong> ${a.text}</span>`;
+        if (a.image) {
+            content += `<div class="icv-achievement-img-wrap"><img src="${esc(a.image)}" alt="Certificate" class="icv-achievement-img" /></div>`;
+            return `<li class="icv-achievement-item">${content}</li>`;
+        }
+        return `<li>${content}</li>`;
+    }).join("")}</ul>
+</div>
             <div class="icv-block">
                 <h4 class="icv-section-heading">Languages</h4>
                 <div class="icv-langs">${langHtml}</div>
@@ -674,6 +689,13 @@ if (downloadQrBtn) {
                 if (typeof showToast === "function") showToast(name + " copied!", "success");
             });
         }
+
+        const certToggle = e.target.closest("#icv-cert-toggle");
+if (certToggle) {
+    showCertificates = !showCertificates;
+    renderOverview();
+    return;
+}
     });
 
     const printBtn = document.getElementById("icv-print-btn");
