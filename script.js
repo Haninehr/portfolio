@@ -323,48 +323,384 @@ if (downloadQrBtn) {
 }
 
 
-// ==================== CV VIEWER MODAL ====================
-const cvModal = document.getElementById('cv-modal');
-const cvModalClose = document.getElementById('cv-modal-close');
-const viewCvBtn = document.getElementById('view-cv-btn');
+// ==================== CV VIEWER MODAL (INTERACTIVE) ====================
+(function initInteractiveCV() {
+    const cvModal = document.getElementById("cv-modal");
+    const cvModalClose = document.getElementById("cv-modal-close");
+    const viewCvBtn = document.getElementById("view-cv-btn");
+    if (!cvModal) return;
 
-function openCvModal() {
-    if (cvModal) {
-        cvModal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
+    const CONTACTS = [
+        { label: "Rouibah.Hanine@gmail.com", icon: "fas fa-envelope", copy: "Rouibah.Hanine@gmail.com", copyName: "Email" },
+        { label: "+213 549 404 936", icon: "fas fa-phone", copy: "+213 549 404 936", copyName: "Phone" },
+        { label: "Algiers, Algeria", icon: "fas fa-map-marker-alt" },
+        { label: "LinkedIn", icon: "fab fa-linkedin", href: "https://www.linkedin.com/in/rouibah-hanine-305930318/" },
+        { label: "GitHub", icon: "fab fa-github", href: "https://github.com/Haninehr" },
+        { label: "BlueSky", icon: "fa-brands fa-bluesky", href: "https://bsky.app/profile/hrouibah.bsky.social" },
+        { label: "X", icon: "fab fa-x-twitter", href: "https://x.com/Hanine_Rouibah" }
+    ];
+
+    const SUMMARY = "Passionate Master\u2019s graduate in Computer Science specializing in Intelligent Computer Systems Engineering. Skilled Full-Stack & Mobile Developer with experience in designing scalable web, mobile, and AI-powered systems. Strong interests in Artificial Intelligence, Retrieval-Augmented Generation (RAG), Intelligent Chatbots, and Computer Vision. Experienced in developing complete software ecosystems that combine modern application development with intelligent decision-support solutions. Seeking internships or entry-level opportunities in software engineering, full-stack development, or AI-related fields.";
+
+    const ACHIEVEMENTS = [
+        { title: "Master\u2019s Degree (M2):", text: "Graduated with an overall average of <strong>17.04/20</strong>." },
+        { title: "Master\u2019s Final Year Project:", text: "Awarded <strong>19.5/20</strong> for the development of the <strong>Beez AI</strong> intelligent beekeeping ecosystem." },
+        { title: "Innovative Startup Label:", text: "Granted official startup project status under Ministerial Decree No. 1275 (\u201cAn Innovation Patent / A Startup Diploma\u201d) for the <strong>Beez AI</strong> project." },
+        { title: "Protomarket Competition \u2013 2nd Edition:", text: "Winner for the <strong>Beez AI</strong> project in the second edition of the Protomarket national competition." }
+    ];
+
+    const LANGUAGES = [
+        { name: "Arabic", level: "Native", bars: 5 },
+        { name: "English", level: "Fluent", bars: 5 },
+        { name: "French", level: "Advanced", bars: 4 }
+    ];
+
+    const ADDITIONAL_INFO = [
+        "Open to internships, research collaborations, and entry-level positions in Full-Stack Development, Mobile Engineering, or AI/Intelligent Systems.",
+        "Passionate about leveraging technology to create impactful, user-friendly solutions.",
+        "Based in Algiers, Algeria \u2013 open to remote opportunities and relocation."
+    ];
+
+    const PROJECTS = [
+        {
+            id: "beez-ai",
+            meta: "MASTER\u2019S FINAL YEAR PROJECT \u2013 GRADE: 19.5/20",
+            title: "Beez AI \u2013 Intelligent Beekeeping Ecosystem",
+            short: "Complete AI-powered ecosystem for modern beekeeping with Flutter app, Node.js/Firebase backend, and fine-tuned RAG chatbot.",
+            award: "Awarded 19.5/20 \u00b7 Innovative Startup Label (Decree No. 1275) \u00b7 Protomarket II National Winner",
+            bullets: [
+                "Designed and developed a complete AI-powered ecosystem for modern beekeeping, combining a Flutter mobile application, backend services, and intelligent AI components.",
+                "Developed a Retrieval-Augmented Generation (RAG) chatbot providing expert beekeeping assistance using optimized embedding models, vector databases, and Large Language Models.",
+                "Fine-tuned the embedding model to improve semantic retrieval accuracy and the relevance of chatbot responses.",
+                "Developed AI automation services to analyze beekeeper feedback and support requests, enabling intelligent response generation and decision support.",
+                "Implemented the backend using Node.js and Firebase with authentication, real-time synchronization, and data management."
+            ],
+            tags: ["Flutter", "Next.js", "Node.js", "Firebase", "FastAPI", "ChromaDB", "Groq API", "RAG", "LLMs"]
+        },
+        {
+            id: "food-waste",
+            meta: "BACHELOR\u2019S FINAL YEAR PROJECT \u00b7 2024",
+            title: "Smart Food Waste Reduction Platform",
+            short: "Web platform to reduce household food waste through inventory management, recipe planning, and shopping lists.",
+            bullets: [
+                "Designed and developed a web platform to reduce household food waste through intelligent food inventory management.",
+                "Implemented recipe planning, stock management, shopping list generation, and personalized recipe recommendations.",
+                "Developed an intuitive system that encourages sustainable food consumption while minimizing food waste.",
+                "Built with PHP, MySQL and jQuery."
+            ],
+            tags: ["PHP", "MySQL", "jQuery", "HTML", "CSS"]
+        },
+        {
+            id: "event-mgmt",
+            meta: "M2 ING\u00c9NIERIE WEB MODULE",
+            title: "Event Management Web Application",
+            short: "Full-stack microservices platform for conferences, trainings, and cultural/scientific events.",
+            bullets: [
+                "Full-stack web platform for managing conferences, trainings, and cultural/scientific events.",
+                "Backend developed with Spring Boot microservices architecture. Frontend built with Angular.",
+                "Features include JWT security, real-time notifications, media uploads, and role-based dashboards for organizers and participants."
+            ],
+            tags: ["Spring Boot", "Angular", "JWT", "MySQL", "Microservices"],
+            github: "https://github.com/Haninehr/Event-Management-Web-Application"
+        },
+        {
+            id: "hugo",
+            meta: "FINTECH / MOBILE APPLICATION \u00b7 IN DEVELOPMENT",
+            title: "Hugo \u2013 Multi-Exchange Crypto Portfolio Dashboard & AI Assistant",
+            short: "Privacy-first Flutter app tracking spot holdings, daily PnL, and trade history across exchanges with read-only APIs.",
+            bullets: [
+                "Developed a privacy-first Flutter application to aggregate spot holdings, total valuation, daily PnL, and trade history across supported exchanges.",
+                "Integrated encrypted, read-only API connections (strictly non-trading and non-withdrawal) with balance-hiding controls and bilingual (EN/AR) support.",
+                "Engineered a backend API gateway and AI assistant service using Python, REST APIs, and Firebase for authentication, storage, and real-time state synchronization.",
+                "Built a transparent recommendations engine scoring ~120 liquid coins plus user holdings on daily/4h trend, MACD momentum, regime-aware RSI/Bollinger, volume, relative strength vs Bitcoin, and taker flow, with live multi-exchange order-book checks for liquidity and slippage."
+            ],
+            tags: ["Flutter", "Dart", "Python", "REST APIs", "Firebase", "AI Assistant"]
+        },
+        {
+            id: "3d-renderer",
+            meta: "COMPUTER GRAPHICS PROJECT",
+            title: "3D Realistic Scene Renderer",
+            short: "Interactive and realistic 3D bedroom scene in C++ and OpenGL with dynamic lighting, camera modes, and shaders.",
+            bullets: [
+                "Created an interactive and realistic 3D bedroom scene using C++ and OpenGL.",
+                "Implemented dynamic lighting (sunlight through windows + toggleable lamps), interactive camera (auto/free mode), animations, OBJ model loading, textures, and shaders.",
+                "Utilized libraries: GLM, GLEW, TinyOBJLoader, and STB_Image. Demonstrates strong low-level programming and computer graphics skills."
+            ],
+            tags: ["C++", "OpenGL", "GLM", "GLEW", "TinyOBJLoader", "STB_Image"],
+            github: "https://github.com/Haninehr/3D-Realistic-Scene-Project"
+        }
+    ];
+
+    const EDUCATION = [
+        {
+            degree: "Master of Science in Computer Science",
+            school: "University of Algiers 1, Algiers, Algeria",
+            meta: "Specialization: Intelligent Computer Systems Engineering | Graduated: 2026",
+            bullets: [
+                "Graduated with an overall average of 17.04/20.",
+                "Final Year Project awarded 19.5/20 for the development of the Beez AI intelligent beekeeping ecosystem.",
+                "Granted official startup project status under Ministerial Decree No. 1275 (\u201cAn Innovation Patent / A Startup Diploma\u201d).",
+                "Focus on AI, intelligent systems, software engineering, and web technologies."
+            ]
+        },
+        {
+            degree: "Bachelor of Science in Computer Science",
+            school: "University of Algiers 1, Algiers, Algeria",
+            meta: "Graduated: 2024",
+            bullets: [
+                "Strong foundation in programming, algorithms, data structures, databases, and software development.",
+                "Final Year Project: Smart Food Waste Reduction Platform (PHP, MySQL, jQuery)."
+            ]
+        }
+    ];
+
+    const SKILL_GROUPS = [
+        {
+            title: "Languages",
+            tags: ["Python", "Java", "C++", "JavaScript", "Dart", "SQL"]
+        },
+        {
+            title: "Frameworks & Libraries",
+            tags: ["Flutter", "Spring Boot", "Angular", "Node.js", "OpenGL"]
+        },
+        {
+            title: "Databases & Tools",
+            tags: ["SQL", "MongoDB", "Supabase", "Git & GitHub", "JWT", "Firebase"]
+        },
+        {
+            title: "AI & Specialized Areas",
+            tags: ["AI & ML Basics", "Computer Vision", "Intelligent Chatbots", "3D Graphics & Rendering", "Retrieval Augmented Generation", "AI agents"]
+        }
+    ];
+
+    
+
+    const openProjects = {
+        "beez-ai": true,
+        "hugo": true,
+        "food-waste": false,
+        "event-mgmt": false,
+        "3d-renderer": false
+    };
+
+    function esc(s) {
+        return String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
     }
-}
 
-function closeCvModal() {
-    if (cvModal) {
-        cvModal.style.display = 'none';
-        document.body.style.overflow = '';
+    function renderContact() {
+        const el = document.getElementById("icv-contact");
+        if (!el) return;
+        el.innerHTML = CONTACTS.map((c) => {
+            if (c.copy) {
+                return `<button type="button" data-copy="${esc(c.copy)}" data-copy-name="${esc(c.copyName)}" title="Click to copy"><i class="${c.icon}"></i><span>${esc(c.label)}</span></button>`;
+            }
+            if (c.href) {
+                return `<a href="${esc(c.href)}" target="_blank" rel="noopener noreferrer"><i class="${c.icon}"></i><span>${esc(c.label)}</span></a>`;
+            }
+            return `<span><i class="${c.icon}"></i> ${esc(c.label)}</span>`;
+        }).join("");
     }
-}
 
-if (viewCvBtn) {
-    viewCvBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openCvModal();
+    function renderOverview() {
+        const el = document.getElementById("icv-panel-overview");
+        if (!el) return;
+        const langHtml = LANGUAGES.map((l) => {
+            const bars = [1, 2, 3, 4, 5].map((n) => `<span class="${n <= l.bars ? "is-on" : ""}"></span>`).join("");
+            return `<div class="icv-lang-item"><div class="icv-lang-top"><strong>${esc(l.name)}</strong><span>${esc(l.level)}</span></div><div class="icv-lang-bars">${bars}</div></div>`;
+        }).join("");
+
+        el.innerHTML = `
+            <div class="icv-block">
+                <h4 class="icv-section-heading">Professional Summary</h4>
+                <p class="icv-text">${esc(SUMMARY)}</p>
+                <div class="icv-stats">
+                    <div class="icv-stat"><div class="icv-stat-num">17.04/20</div><div class="icv-stat-label">M.Sc. Average</div></div>
+                    <div class="icv-stat"><div class="icv-stat-num">19.5/20</div><div class="icv-stat-label">Final Year Project</div></div>
+                    <div class="icv-stat"><div class="icv-stat-num">5</div><div class="icv-stat-label">Projects</div></div>
+                    <div class="icv-stat"><div class="icv-stat-num">2026</div><div class="icv-stat-label">M.Sc. Graduated</div></div>
+                </div>
+            </div>
+            <div class="icv-block">
+                <h4 class="icv-section-heading">Achievements</h4>
+                <ul class="icv-list">${ACHIEVEMENTS.map((a) => `<li><span><strong>${esc(a.title)}</strong> ${a.text}</span></li>`).join("")}</ul>
+            </div>
+            <div class="icv-block">
+                <h4 class="icv-section-heading">Languages</h4>
+                <div class="icv-langs">${langHtml}</div>
+            </div>
+            <div class="icv-block">
+                <h4 class="icv-section-heading">Additional Information</h4>
+                <ul class="icv-list">${ADDITIONAL_INFO.map((i) => `<li><span>${esc(i)}</span></li>`).join("")}</ul>
+                <div class="icv-sig-row">
+                    <div>
+                        <img src="./assets/signature-white.png" alt="Rouibah Hanine signature" class="icv-sig icv-sig-dark" />
+                        <img src="./assets/signature-black.png" alt="Rouibah Hanine signature" class="icv-sig icv-sig-light" />
+                    </div>
+                    <span class="icv-updated">Last updated: December 2026</span>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderProjects() {
+        const el = document.getElementById("icv-panel-projects");
+        if (!el) return;
+        const allOpen = PROJECTS.every((p) => openProjects[p.id]);
+        el.innerHTML = `
+            <h4 class="icv-print-heading">Projects</h4>
+            <div class="icv-proj-toolbar icv-no-print">
+                <span class="icv-proj-count">${PROJECTS.length} Projects</span>
+                <button type="button" class="icv-link-btn" id="icv-toggle-all">${allOpen ? "Collapse all" : "Expand all"}</button>
+            </div>
+            <div class="icv-proj-list">` +
+            PROJECTS.map((p) => {
+                const open = !!openProjects[p.id];
+                const tagsHtml = p.tags.map((t) => `<span class="icv-tag">${esc(t)}</span>`).join("");
+                return `<div class="icv-proj${open ? " is-open" : ""}">
+                    <button type="button" class="icv-proj-head" data-toggle="${esc(p.id)}" aria-expanded="${open}">
+                        <div>
+                            <div class="icv-proj-meta">${esc(p.meta)}</div>
+                            <h4 class="icv-proj-title">${esc(p.title)}</h4>
+                            <p class="icv-proj-short">${esc(p.short)}</p>
+                        </div>
+                        <i class="fas ${open ? "fa-chevron-up" : "fa-chevron-down"} icv-proj-icon"></i>
+                    </button>
+                    <div class="icv-proj-body"${open ? "" : " hidden"}>
+                        ${p.award ? `<p class="icv-proj-award"><i class="fas fa-trophy"></i> ${esc(p.award)}</p>` : ""}
+                        <ul class="icv-list">${p.bullets.map((b) => `<li><span>${esc(b)}</span></li>`).join("")}</ul>
+                        <div class="icv-proj-foot">
+                            <div class="icv-tags">${tagsHtml}</div>
+                            ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener noreferrer" class="icv-proj-link">View source <i class="fas fa-arrow-right"></i></a>` : ""}
+                        </div>
+                    </div>
+                </div>`;
+            }).join("") + `</div>`;
+    }
+
+    function renderEducation() {
+        const el = document.getElementById("icv-panel-education");
+        if (!el) return;
+        el.innerHTML = `<h4 class="icv-print-heading">Education</h4>` + EDUCATION.map((e) =>
+            `<div class="icv-edu-card">
+                <h4>${esc(e.degree)}</h4>
+                <div class="icv-edu-school">${esc(e.school)}</div>
+                <div class="icv-edu-meta">${esc(e.meta)}</div>
+                <ul class="icv-list">${e.bullets.map((b) => `<li><span>${esc(b)}</span></li>`).join("")}</ul>
+            </div>`
+        ).join("");
+    }
+
+    function renderSkills() {
+        const el = document.getElementById("icv-panel-skills");
+        if (!el) return;
+        el.innerHTML = `
+            <h4 class="icv-print-heading">Technical Skills</h4>
+            <div class="icv-skills-grid">` +
+            SKILL_GROUPS.map((g) =>
+                `<div class="icv-skill-card">
+                    <h4>${esc(g.title)}</h4>
+                    <div class="icv-tags">${g.tags.map((t) => `<span class="icv-tag">${esc(t)}</span>`).join("")}</div>
+                </div>`
+            ).join("") +
+            `</div>
+            
+        `;
+    }
+
+    function switchTab(name) {
+        cvModal.querySelectorAll("[data-icv-tab]").forEach((btn) => {
+            const active = btn.getAttribute("data-icv-tab") === name;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        cvModal.querySelectorAll("[data-icv-panel]").forEach((panel) => {
+            panel.classList.toggle("is-active", panel.getAttribute("data-icv-panel") === name);
+        });
+    }
+
+    function openCvModal() {
+        cvModal.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeCvModal() {
+        cvModal.style.display = "none";
+        document.body.style.overflow = "";
+    }
+
+    if (viewCvBtn) {
+        viewCvBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            openCvModal();
+        });
+    }
+    if (cvModalClose) {
+        cvModalClose.addEventListener("click", closeCvModal);
+    }
+
+    cvModal.addEventListener("click", (e) => {
+        if (e.target === cvModal) {
+            closeCvModal();
+            return;
+        }
+        const tabBtn = e.target.closest("[data-icv-tab]");
+        if (tabBtn) {
+            switchTab(tabBtn.getAttribute("data-icv-tab"));
+            return;
+        }
+        const toggleBtn = e.target.closest("[data-toggle]");
+        if (toggleBtn) {
+            const id = toggleBtn.getAttribute("data-toggle");
+            openProjects[id] = !openProjects[id];
+            renderProjects();
+            return;
+        }
+        if (e.target.closest("#icv-toggle-all")) {
+            const shouldOpen = !PROJECTS.every((p) => openProjects[p.id]);
+            PROJECTS.forEach((p) => { openProjects[p.id] = shouldOpen; });
+            renderProjects();
+            return;
+        }
+        const copyBtn = e.target.closest("[data-copy]");
+        if (copyBtn && navigator.clipboard) {
+            const val = copyBtn.getAttribute("data-copy");
+            const name = copyBtn.getAttribute("data-copy-name");
+            navigator.clipboard.writeText(val).then(() => {
+                if (typeof showToast === "function") showToast(name + " copied!", "success");
+            });
+        }
     });
-}
 
-if (cvModalClose) {
-    cvModalClose.addEventListener('click', closeCvModal);
-}
-
-if (cvModal) {
-    cvModal.addEventListener('click', (e) => {
-        if (e.target === cvModal) closeCvModal();
-    });
-}
-
-// Close CV modal on Escape key
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && cvModal && cvModal.style.display === 'flex') {
-        closeCvModal();
+    const printBtn = document.getElementById("icv-print-btn");
+    if (printBtn) {
+        printBtn.addEventListener("click", () => {
+            PROJECTS.forEach((p) => { openProjects[p.id] = true; });
+            renderProjects();
+            document.body.classList.add("icv-printing");
+            setTimeout(() => {
+                window.print();
+                setTimeout(() => document.body.classList.remove("icv-printing"), 300);
+            }, 120);
+        });
     }
-});
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && cvModal.style.display === "flex") {
+            closeCvModal();
+        }
+    });
+
+    renderContact();
+    renderOverview();
+    renderProjects();
+    renderEducation();
+    renderSkills();
+})();
 
 // ==================== PROTECTION ====================
 /*document.addEventListener('contextmenu', (event) => event.preventDefault());

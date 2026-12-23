@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="./style.css" />
     <link rel="canonical" href="https://haninehr.github.io/portfolio/" />
 
 
@@ -282,23 +282,58 @@
     </div>
 
     <!-- CV Viewer Modal -->
-    <div id="cv-modal" class="modal">
+    <div id="cv-modal" class="modal" role="dialog" aria-modal="true" aria-label="My CV">
         <div class="modal-content cv-modal-content">
             <div class="modal-header">
-                <h2 class="modal-title"><i class="fas fa-file-pdf"></i> My CV</h2>
+                <h2 class="modal-title"><i class="fas fa-file-alt"></i> My CV</h2>
                 <span class="modal-close" id="cv-modal-close">&times;</span>
             </div>
-            <div class="modal-body cv-modal-body">
-                <iframe src="./assets/cv.pdf" id="cv-iframe" title="CV Viewer"></iframe>
+
+            <div class="modal-body cv-modal-body icv-body">
+                <!-- Interactive CV -->
+                <div class="icv-wrap" id="icv-interactive">
+                    <!-- Profile strip -->
+                    <div class="icv-profile">
+                        <img src="./assets/me.jpg" alt="Rouibah Hanine" class="icv-avatar" />
+                        <div class="icv-profile-info">
+                            <h3 class="icv-name">Rouibah Hanine</h3>
+                            <p class="icv-role">M.Sc. Computer Science (ISII) &middot; Full-Stack, Mobile &amp; AI</p>
+                            <div class="icv-contact" id="icv-contact"></div>
+                        </div>
+                    </div>
+
+                    <!-- Section Tabs -->
+                    <div class="icv-tabs icv-no-print" role="tablist" aria-label="CV Sections">
+                        <button type="button" class="icv-tab is-active" data-icv-tab="overview" role="tab" aria-selected="true">Overview</button>
+                        <button type="button" class="icv-tab" data-icv-tab="projects" role="tab" aria-selected="false">Projects</button>
+                        <button type="button" class="icv-tab" data-icv-tab="education" role="tab" aria-selected="false">Education</button>
+                        <button type="button" class="icv-tab" data-icv-tab="skills" role="tab" aria-selected="false">Skills</button>
+                        <button type="button" class="icv-tab" data-icv-tab="pdf" role="tab" aria-selected="false">Original PDF</button>
+                    </div>
+
+                    <!-- Tab Panels (all visible when printing) -->
+                    <div class="icv-panels">
+                        <div class="icv-panel is-active" data-icv-panel="overview" id="icv-panel-overview"></div>
+                        <div class="icv-panel" data-icv-panel="projects" id="icv-panel-projects"></div>
+                        <div class="icv-panel" data-icv-panel="education" id="icv-panel-education"></div>
+                        <div class="icv-panel" data-icv-panel="skills" id="icv-panel-skills"></div>
+                        <div class="icv-panel icv-panel-pdf icv-no-print" data-icv-panel="pdf">
+                            <iframe src="./assets/cv.pdf" id="cv-iframe" title="CV Viewer"></iframe>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="cv-modal-footer">
-                <a href="./assets/cv.pdf" class="btn btn-primary" download>
+
+            <div class="cv-modal-footer icv-no-print">
+                <button type="button" class="btn btn-secondary" id="icv-print-btn">
+                    <i class="fas fa-print"></i> Print
+                </button>
+                <a href="./assets/cv.pdf" class="btn btn-primary" download="Rouibah-Hanine-CV.pdf">
                     <i class="fas fa-download"></i> Download PDF
                 </a>
             </div>
         </div>
     </div>
-
     <!--beyond-->
      <section class="section" id="beyond">
     <div class="container">
@@ -364,7 +399,7 @@
         
     </button>
 
-    <button class="floating-btn cv-btn" id="view-cv-btn" aria-label="View CV">
+    <button class="floating-btn cv-btn" id="view-cv-btn" aria-label="View Interactive CV" title="Open Interactive CV">
         <i class="fas fa-eye"></i>
     </button>
 
@@ -418,7 +453,7 @@
         </div>
     </div>
 
-    <script src="script.js" defer></script>
+    <script src="./script.js" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",

@@ -1200,7 +1200,7 @@ body.light-mode .qr-url {
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     display: flex;
     justify-content: center;
-    gap: 1rem;
+    gap: 0.6rem;
 }
 
 body.light-mode .cv-modal-footer {
@@ -1523,7 +1523,7 @@ body.light-mode .last-updated {
     display: flex;
     align-items: center;
     gap: 12px;
-    z-index: 3000;
+    z-index: 200000;
     transform: translateX(400px);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     max-width: 350px;
@@ -2624,3 +2624,810 @@ body.light-mode .markdown pre {
     opacity: 0.9;
 }
 
+/* ==================== INTERACTIVE CV (NATIVE MODAL STYLE) ==================== */
+.cv-modal-body.icv-body {
+    padding: 0;
+    overflow-y: auto;
+    max-height: 68vh;
+    background: var(--light-dark);
+    color: var(--text);
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+body.light-mode .cv-modal-body.icv-body {
+    background: var(--card-light);
+    color: var(--text-light);
+}
+
+.cv-modal-body.icv-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cv-modal-body.icv-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.cv-modal-body.icv-body::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+}
+
+body.light-mode .cv-modal-body.icv-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+}
+
+.icv-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Profile Header */
+.icv-profile {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem 2rem 1.25rem;
+}
+
+.icv-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+    flex-shrink: 0;
+}
+
+.icv-profile-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.icv-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text);
+    line-height: 1.25;
+}
+
+body.light-mode .icv-name {
+    color: var(--text-light);
+}
+
+.icv-role {
+    margin: 0.2rem 0 0.55rem;
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.icv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.1rem;
+    font-size: 0.82rem;
+    color: var(--gray);
+}
+
+.icv-contact a,
+.icv-contact button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.13rem;
+    color: var(--gray);
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.icv-contact a:hover,
+.icv-contact button:hover {
+    color: var(--primary);
+}
+
+.icv-contact i {
+    color: var(--primary);
+    font-size: 0.8rem;
+}
+
+/* Native-styled Underline Tabs */
+.icv-tabs {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: center;
+    padding: 0 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.icv-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+body.light-mode .icv-tabs {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.icv-tab {
+    border: none;
+    background: transparent;
+    color: var(--gray);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.75rem 0.95rem;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.icv-tab:hover {
+    color: var(--text);
+}
+
+body.light-mode .icv-tab:hover {
+    color: var(--text-light);
+}
+
+.icv-tab.is-active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* Panels */
+.icv-panels {
+    padding: 1.5rem 2rem 2rem;
+}
+
+.icv-panel {
+    display: none;
+}
+
+.icv-panel.is-active {
+    display: block;
+    animation: icvPanelIn 0.2s ease;
+}
+
+@keyframes icvPanelIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.icv-panel-pdf {
+    margin: -1.5rem -2rem -2rem;
+}
+
+.icv-panel-pdf iframe {
+    width: 100%;
+    height: 60vh;
+    min-height: 460px;
+    border: none;
+    border-radius: 0;
+    background: #fff;
+    display: block;
+}
+
+/* Shared typography inside panels */
+.icv-section-heading {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 0.75rem;
+}
+
+body.light-mode .icv-section-heading {
+    color: var(--text-light);
+}
+
+.icv-block + .icv-block {
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.light-mode .icv-block + .icv-block {
+    border-top-color: #e2e8f0;
+}
+
+.icv-text {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: var(--gray);
+}
+
+body.light-mode .icv-text {
+    color: #475569;
+}
+
+/* Stats row matching hero/about feel */
+.icv-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.icv-stat {
+    background: rgba(59, 130, 246, 0.07);
+    border: 1px solid rgba(59, 130, 246, 0.16);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    text-align: center;
+}
+
+body.light-mode .icv-stat {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.icv-stat-num {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.icv-stat-label {
+    font-size: 0.76rem;
+    color: var(--gray);
+    margin-top: 0.15rem;
+}
+
+/* Clean lists */
+.icv-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.icv-list li {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.89rem;
+    line-height: 1.55;
+    color: var(--gray);
+}
+
+body.light-mode .icv-list li {
+    color: #475569;
+}
+
+.icv-list li::before {
+    content: "•";
+    color: var(--primary);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.icv-list strong {
+    color: var(--text);
+}
+
+body.light-mode .icv-list strong {
+    color: var(--text-light);
+}
+
+/* Projects accordion */
+.icv-proj-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.icv-proj {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.35);
+    transition: border-color 0.2s ease;
+}
+
+body.light-mode .icv-proj {
+    border-color: #e2e8f0;
+    background: #ffffff;
+}
+
+.icv-proj.is-open {
+    border-color: rgba(59, 130, 246, 0.35);
+}
+
+.icv-proj-head {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    padding: 1rem 1.15rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.icv-proj-head:hover {
+    background: rgba(59, 130, 246, 0.06);
+}
+
+.icv-proj-meta {
+    font-size: 0.76rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.icv-proj-title {
+    margin: 0.2rem 0 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+body.light-mode .icv-proj-title {
+    color: var(--text-light);
+}
+
+.icv-proj-short {
+    margin: 0.25rem 0 0;
+    font-size: 0.84rem;
+    color: var(--gray);
+    line-height: 1.5;
+}
+
+.icv-proj-icon {
+    color: var(--gray);
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+    flex-shrink: 0;
+}
+
+.icv-proj-body {
+    padding: 0 1.15rem 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 0.95rem;
+}
+
+body.light-mode .icv-proj-body {
+    border-top-color: #e2e8f0;
+}
+
+.icv-proj-body[hidden] {
+    display: none;
+}
+
+.icv-proj-foot {
+    margin-top: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.79rem;
+    color: var(--gray);
+}
+
+.icv-proj-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.icv-proj-link:hover {
+    text-decoration: underline;
+}
+
+/* Education cards */
+.icv-edu-card {
+    padding: 1.15rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 23, 42, 0.35);
+}
+
+body.light-mode .icv-edu-card {
+    border-color: #e2e8f0;
+    background: #f8fafc;
+}
+
+.icv-edu-card + .icv-edu-card {
+    margin-top: 0.9rem;
+}
+
+.icv-edu-card h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+body.light-mode .icv-edu-card h4 {
+    color: var(--text-light);
+}
+
+.icv-edu-meta {
+    margin: 0.25rem 0 0.65rem;
+    font-size: 0.82rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Skills 2x2 grid */
+.icv-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.icv-skill-card {
+    padding: 1.1rem 1.2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 23, 42, 0.35);
+}
+
+body.light-mode .icv-skill-card {
+    border-color: #e2e8f0;
+    background: #f8fafc;
+}
+
+.icv-skill-card h4 {
+    margin: 0 0 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+body.light-mode .icv-skill-card h4 {
+    color: var(--text-light);
+}
+
+.icv-skill-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--gray);
+}
+
+/* Print label (hidden on screen) */
+.icv-print-heading {
+    display: none;
+}
+
+/* Footer buttons inside native cv-modal-footer */
+.cv-modal-footer {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+    .icv-profile {
+        padding: 1.25rem 1.25rem 1rem;
+        gap: 0.9rem;
+    }
+
+    .icv-avatar {
+        width: 56px;
+        height: 56px;
+    }
+
+    .icv-name {
+        font-size: 1.15rem;
+    }
+
+    .icv-tabs {
+        padding: 0 1rem;
+        justify-content: unset;
+    }
+
+    .icv-panels {
+        padding: 1.25rem;
+    }
+
+    .icv-stats,
+    .icv-skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Clean A4 Print */
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body.icv-printing > *:not(#cv-modal) {
+        display: none !important;
+    }
+
+    body.icv-printing {
+        background: #fff !important;
+        overflow: visible !important;
+    }
+
+    #cv-modal.modal {
+        position: static !important;
+        display: block !important;
+        background: #fff !important;
+        backdrop-filter: none !important;
+    }
+
+    #cv-modal .modal-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        animation: none !important;
+    }
+
+    #cv-modal .modal-header,
+    .icv-no-print,
+    .icv-proj-icon {
+        display: none !important;
+    }
+
+    .cv-modal-body.icv-body {
+        max-height: none !important;
+        overflow: visible !important;
+        background: #fff !important;
+        color: #0f172a !important;
+    }
+
+    .icv-name,
+    .icv-section-heading,
+    .icv-proj-title,
+    .icv-edu-card h4,
+    .icv-skill-card h4,
+    .icv-list strong {
+        color: #0f172a !important;
+    }
+
+    .icv-text,
+    .icv-list li,
+    .icv-proj-short,
+    .icv-skill-card p,
+    .icv-contact a,
+    .icv-contact button {
+        color: #334155 !important;
+    }
+
+    .icv-panel:not(.icv-panel-pdf) {
+        display: block !important;
+        margin-bottom: 1.25rem;
+    }
+
+    .icv-print-heading {
+        display: block !important;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1e40af;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 0.3rem;
+        margin: 0 0 0.75rem;
+    }
+
+    .icv-proj-body[hidden] {
+        display: block !important;
+    }
+
+    .icv-proj,
+    .icv-edu-card,
+    .icv-skill-card,
+    .icv-stat {
+        border-color: #cbd5e1 !important;
+        background: #fff !important;
+        break-inside: avoid;
+    }
+}
+
+/* Restored CV detail styles (native modal theme) */
+.icv-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.icv-langs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.icv-lang-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.icv-lang-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--gray);
+}
+
+.icv-lang-top strong {
+    color: var(--text);
+}
+
+body.light-mode .icv-lang-top strong {
+    color: var(--text-light);
+}
+
+.icv-lang-bars {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+}
+
+.icv-lang-bars span {
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(148, 163, 184, 0.25);
+}
+
+body.light-mode .icv-lang-bars span {
+    background: #e2e8f0;
+}
+
+body.light-mode .icv-lang-bars span.is-on {
+    background: var(--primary);
+}
+.icv-lang-bars span.is-on {
+    background: var(--primary);
+}
+
+.icv-sig-row {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+body.light-mode .icv-sig-row {
+    border-top-color: #e2e8f0;
+}
+
+.icv-sig {
+    height: 32px;
+    width: auto;
+    opacity: 0.88;
+}
+
+.icv-sig-light {
+    display: none;
+}
+
+body.light-mode .icv-sig-dark {
+    display: none;
+}
+
+body.light-mode .icv-sig-light {
+    display: block;
+}
+
+.icv-updated {
+    font-size: 0.78rem;
+    color: var(--gray);
+}
+
+.icv-proj-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+}
+
+.icv-proj-count {
+    color: var(--gray);
+    font-weight: 600;
+}
+
+.icv-link-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.icv-link-btn:hover {
+    text-decoration: underline;
+}
+
+.icv-proj-award {
+    margin: 0 0 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.icv-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.icv-tag {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+body.light-mode .icv-tag {
+    color: #1d4ed8;
+    background: rgba(59, 130, 246, 0.08);
+    border-color: rgba(59, 130, 246, 0.18);
+}
+
+.icv-edu-school {
+    font-size: 0.88rem;
+    color: var(--gray);
+    margin-top: 0.2rem;
+}
+
+body.light-mode .icv-edu-school {
+    color: #475569;
+}
+
+@media (max-width: 680px) {
+    .icv-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .icv-langs {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .icv-sig-dark {
+        display: none !important;
+    }
+
+    .icv-sig-light {
+        display: block !important;
+    }
+
+    .icv-tag {
+        color: #1e40af !important;
+        background: #eff6ff !important;
+        border-color: #bfdbfe !important;
+    }
+
+    .icv-proj-award {
+        color: #047857 !important;
+    }
+}
