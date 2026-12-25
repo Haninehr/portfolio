@@ -3987,3 +3987,80 @@ body.light-mode .recog-cert-card:hover {
         min-height: 230px;
     }
 }
+
+
+.profile-pic-inner {
+    position: relative;
+}
+
+.profile-pic-back {
+    display: none;
+}
+
+.sig-back {
+    width: 100%;
+    height: auto;
+    max-height: 78px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.sig-back-white { display: block; }
+.sig-back-black { display: none; }
+body.light-mode .sig-back-white { display: none; }
+body.light-mode .sig-back-black { display: block; }
+
+@media (max-width: 780px) {
+    /* Hide the top/corner signature on small screens */
+    .signature {
+        display: none !important;
+    }
+
+    .profile-pic-wrapper {
+        width: 150px;
+        height: 150px;
+        perspective: 900px;
+        cursor: pointer;
+    }
+
+    .profile-pic-inner {
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-pic-wrapper:hover .profile-pic-inner,
+    .profile-pic-wrapper:focus-visible .profile-pic-inner {
+        transform: rotateY(180deg);
+    }
+
+    .profile-pic-front,
+    .profile-pic-back {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    .profile-pic-front {
+        transform: rotateY(0deg);
+    }
+
+    .profile-pic-front .profile-pic {
+        width: 100%;
+        height: 100%;
+    }
+
+    .profile-pic-back {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        border: 4px solid var(--primary);
+        background: var(--panel);
+        box-shadow: 0 10px 40px rgba(59, 130, 246, 0.25);
+        transform: rotateY(180deg);
+    }
+}
