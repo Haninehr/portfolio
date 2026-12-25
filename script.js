@@ -345,7 +345,7 @@ if (downloadQrBtn) {
     const ACHIEVEMENTS = [
         { title: "Master\u2019s Degree (M2):", text: "Graduated with an overall average of <strong>17.04/20</strong>." },
         { title: "Master\u2019s Final Year Project:", text: "Awarded <strong>19.5/20</strong> for the development of the <strong>Beez AI</strong> intelligent beekeeping ecosystem." },
-        { title: "Innovative Startup Label:", text: "Granted official startup project status under Ministerial Decree No. 1275 (\u201cAn Innovation Patent / A Startup Diploma\u201d) for the <strong>Beez AI</strong> project." ,image: "./assets/certificate-startup.png"},
+        { title: "Innovative Startup Label:", text: "Granted official startup project status under Ministerial Decree No. 1275 (\u201cAn Innovation Patent / A Startup Diploma\u201d) for the <strong>Beez AI</strong> project." ,image: "./assets/certificate-startup.jpg"},
         { title: "Protomarket Competition \u2013 2nd Edition:", text: "Winner for the <strong>Beez AI</strong> project in the second edition of the Protomarket national competition." , image: "./assets/certificate-protomarket.jpeg"}
     ];
 
@@ -1038,3 +1038,115 @@ async function handleSendMessage() {
 
     chatInput.focus();
 }
+
+// ==================== RECOGNITIONS FILTER & LIGHTBOX ====================
+(function initRecognitions() {
+    const filterButtons = document.querySelectorAll('[data-recog-filter]');
+    const certsGrid = document.getElementById('recog-certs-grid');
+    const honorsGrid = document.getElementById('recog-honors-grid');
+    const cards = document.querySelectorAll('[data-recog-category]');
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const selected = btn.getAttribute('data-recog-filter');
+
+            filterButtons.forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+
+            let visibleCerts = 0;
+            let visibleHonors = 0;
+
+            cards.forEach((card) => {
+                const match = selected === 'all' || card.getAttribute('data-recog-category') === selected;
+                card.classList.toggle('is-hidden', !match);
+                if (match) {
+                    if (card.classList.contains('recog-cert-card')) visibleCerts++;
+                    if (card.classList.contains('recog-honor-card')) visibleHonors++;
+                }
+            });
+
+            if (certsGrid) {
+                certsGrid.classList.toggle('is-hidden', visibleCerts === 0);
+                certsGrid.classList.toggle('is-single', visibleCerts === 1);
+            }
+            if (honorsGrid) {
+                honorsGrid.classList.toggle('is-hidden', visibleHonors === 0);
+            }
+        });
+    });
+
+    // Lightbox modal
+    const modal = document.getElementById('cert-lightbox');
+    if (!modal) return;
+
+    const closeBtn = document.getElementById('cert-lightbox-close');
+    const imgEl = document.getElementById('cert-lightbox-img');
+    const titleEl = document.getElementById('cert-lightbox-title-text');
+    const metaEl = document.getElementById('cert-lightbox-meta');
+    const descEl = document.getElementById('cert-lightbox-desc');
+    const zoomBtn = document.getElementById('cert-lightbox-zoom');
+    const downloadLink = document.getElementById('cert-lightbox-download');
+
+    let isZoomed = false;
+
+    function updateZoom() {
+        imgEl.classList.toggle('is-zoomed', isZoomed);
+        zoomBtn.innerHTML = isZoomed
+            ? '<i class="fa-solid fa-magnifying-glass-minus"></i> Fit view'
+            : '<i class="fa-solid fa-magnifying-glass-plus"></i> Zoom in';
+    }
+
+    function openLightbox(trigger) {
+        const src = trigger.getAttribute('data-cert-src') || '';
+        const title = trigger.getAttribute('data-cert-title') || 'Certificate';
+        const meta = trigger.getAttribute('data-cert-meta') || '';
+        const desc = trigger.getAttribute('data-cert-desc') || '';
+        const filename = trigger.getAttribute('data-cert-download') || 'certificate';
+
+        isZoomed = false;
+        updateZoom();
+
+        imgEl.src = src;
+        imgEl.alt = title;
+        titleEl.textContent = title;
+        metaEl.textContent = meta;
+        descEl.textContent = desc;
+        downloadLink.href = src;
+        downloadLink.setAttribute('download', filename);
+
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+        isZoomed = false;
+        updateZoom();
+    }
+
+    document.querySelectorAll('[data-cert-open]').forEach((trigger) => {
+        trigger.addEventListener('click', () => openLightbox(trigger));
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => {
+            isZoomed = !isZoomed;
+            updateZoom();
+        });
+    }
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'flex') {
+            closeLightbox();
+        }
+    });
+})();
