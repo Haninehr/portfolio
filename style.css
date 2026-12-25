@@ -1672,8 +1672,16 @@ body.light-mode .toast {
     }
 
     .about-stats {
-        gap: 2rem;
+        gap: 1.15rem;
     }
+    .stat-number{
+        font-size: 1.85rem;
+    }
+
+    .stat-label {
+    font-size: 0.85rem;
+   
+}
 
     .contact-cards {
         flex-direction: column;
