@@ -1,703 +1,583 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang=en dir=ltr>
 <head>
-    <meta charset="UTF-8" />
-    <meta name="google-site-verification" content="5W7_mm1yDaTd5Pdb90wzzr5wmSKErui8ss3vdigohvs" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Rouibah Hanine">
-    <meta property="og:title" content="Rouibah Hanine | CS Portfolio" />
-    <meta property="og:description"
-        content="Master's graduate in Mathematics and Computer Science, ISII, University of Algiers 1 • Full-Stack & Mobile Developer • Passionate about AI and Intelligent Systems • co-founder of Beez AI" />
-    <meta name="description"
-        content="Master's graduate in Mathematics and Computer Science, ISII, University of Algiers 1 • Full-Stack & Mobile Developer • Passionate about AI and Intelligent Systems • co-founder of Beez AI" />
-    <meta name="keywords"
-        content="Rouibah Hanine, Hanine Rouibah, portfolio, AI, RAG, SBERT, FAST-API, Flutter, full-stack developer, Algeria, computer vision, intelligent systems, Spring Boot, Angular">
-    <meta property="og:image" content="./assets/me.jpg" />
-    <meta name="robots" content="index, follow" />
-    <title>Rouibah Hanine | Master's graduate in Mathematics and Computer Science, ISII, University of Algiers 1.</title>
-    <link rel="icon" href="./assets/signature-white-icon.png" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
-    <link rel="stylesheet" href="./style.css" />
-    <link rel="canonical" href="https://haninehr.github.io/portfolio/" />
-
-
+<meta charset=UTF-8>
+<meta name=google-site-verification content=5W7_mm1yDaTd5Pdb90wzzr5wmSKErui8ss3vdigohvs>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=author content="Rouibah Hanine">
+<meta property=og:title content="Rouibah Hanine | CS Portfolio">
+<meta property=og:description content="Master's graduate in Mathematics and Computer Science, ISII, University of Algiers 1 • Full-Stack & Mobile Developer • Passionate about AI and Intelligent Systems • co-founder of Beez AI">
+<meta name=description content="Master's graduate in Mathematics and Computer Science, ISII, University of Algiers 1 • Full-Stack & Mobile Developer • Passionate about AI and Intelligent Systems • co-founder of Beez AI">
+<meta name=keywords content="Rouibah Hanine, Hanine Rouibah, portfolio, AI, RAG, SBERT, FAST-API, Flutter, full-stack developer, Algeria, computer vision, intelligent systems, Spring Boot, Angular">
+<meta property=og:image content=./assets/me.jpg>
+<meta name=robots content="index, follow">
+<title>Rouibah Hanine | Master's graduate in Mathematics and Computer Science, ISII, University of Algiers 1.</title>
+<link rel=icon href=./assets/signature-white-icon.png>
+<link rel=preconnect href=https://fonts.googleapis.com>
+<link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel=stylesheet>
+<link rel=stylesheet href=https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css>
+<link rel=stylesheet href=./style.css>
+<link rel=canonical href=https://haninehr.github.io/portfolio/ >
 </head>
-
 <body>
-
-    <!-- Navbar -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="logo">
-                <span class="logo-base">H.R</span><span class="logo-expand"><span style="--i:0">o</span><span
-                        style="--i:1">u</span><span style="--i:2">i</span><span style="--i:3">b</span><span
-                        style="--i:4">a</span><span style="--i:5">h</span></span>
-            </a>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#recognitions">Recognitions</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="nav-actions">
-                <div class="hamburger" id="hamburger">☰</div>
-                <button id="theme-toggle" aria-label="Toggle theme">
-                    <i class="fas fa-moon"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <section id="home" class="hero">
-        <div class="hero-content fade-in">
-            <div class="profile-pic-wrapper" tabindex="0">
-    <div class="profile-pic-inner">
-        <div class="profile-pic-front">
-            <img src="./assets/me.jpg" alt="Rouibah Hanine" class="profile-pic" />
-        </div>
-        <div class="profile-pic-back" aria-hidden="true">
-            <img src="./assets/signature-white.png" alt="" class="sig-back sig-back-white" />
-            <img src="./assets/signature-black.png" alt="" class="sig-back sig-back-black" />
-        </div>
-    </div>
+<nav class=navbar id=navbar>
+<div class=nav-container>
+<a href=#home class=logo>
+<span class=logo-base>H.R</span><span class=logo-expand><span style=--i:0>o</span><span style=--i:1>u</span><span style=--i:2>i</span><span style=--i:3>b</span><span style=--i:4>a</span><span style=--i:5>h</span></span>
+</a>
+<ul class=nav-links id=nav-links>
+<li><a href=#home class=active data-i18n=nav.home>Home</a></li>
+<li><a href=#about data-i18n=nav.about>About</a></li>
+<li><a href=#education data-i18n=nav.education>Education</a></li>
+<li><a href=#skills data-i18n=nav.skills>Skills</a></li>
+<li><a href=#projects data-i18n=nav.projects>Projects</a></li>
+<li><a href=#recognitions data-i18n=nav.recognitions>Recognitions</a></li>
+<li><a href=#contact data-i18n=nav.contact>Contact</a></li>
+</ul>
+<div class=nav-actions>
+<button type=button id=lang-toggle class=lang-toggle aria-label="Switch language to Arabic" title="Switch language to Arabic">
+<i class="fa-solid fa-globe" aria-hidden=true></i>
+<span id=lang-toggle-label>عربي</span>
+</button>
+<div class=hamburger id=hamburger>☰</div>
+<button id=theme-toggle aria-label="Toggle theme">
+<i class="fas fa-moon"></i>
+</button>
 </div>
-            <h1>Hi, I'm Rouibah Hanine</h1>
-            <p class="title">
-                <span class="typing-text" id="typing-text"></span><span class="cursor-blink"></span>
-            </p>
-            <p class="tagline">Full-stack & mobile developer passionate about building intelligent systems, scalable
-                applications, and innovative solutions with clean, efficient code.</p>
-
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> View My Projects</a>
-                <a href="./assets/cv.pdf" class="btn btn-secondary" download><i class="fas fa-download"></i> Download
-                    CV</a>
-            </div>
-
-            <div class="social-links">
-                <a href="https://github.com/Haninehr" target="_blank" aria-label="GitHub"><i
-                        class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/rouibah-hanine-305930318/" target="_blank" aria-label="LinkedIn"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="mailto:Rouibah.Hanine@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                <a href="https://x.com/Hanine_Rouibah" target="_blank" aria-label="Twitter"><i
-                        class="fab fa-x-twitter"></i></a>
-                <a href="https://bsky.app/profile/hrouibah.bsky.social" target="_blank" aria-label="Bluesky"><i
-                        class="fa-brands fa-bluesky"></i></a>
-            </div>
-        </div>
-        <!-- SIGNATURE (Add this here) -->
-        <img src="./assets/signature-white.png" alt="Signature" class="signature signature-white">
-        <img src="./assets/signature-black.png" alt="Signature" class="signature signature-black">
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section">
-        <h2 class="fade-in">About Me</h2>
-        <p class="about-text fade-in">
-           I'm a Computer Science graduate from the <strong>University of Algiers 1</strong>, specializing in <strong>Information Systems Engineering (ISII)</strong>.
-        </p>
-        <p class="about-text fade-in">
-           My work sits at the intersection of software engineering and artificial intelligence. I enjoy designing complete products, building their frontend and backend, and integrating AI where it genuinely improves the experience.
-        </p>
-        <p class="about-text fade-in">
-            My most significant project is <strong>Beez AI,</strong> a startup-oriented smart beekeeping ecosystem developed with my co-founder. It combines hive-management tools with an AI assistant built around retrieval-augmented generation (RAG).
-        </p>
-        <p class="about-text fade-in">
-            I'm especially interested in machine learning, intelligent systems, applied research, and building technology with measurable practical value.
-        </p>
-        <div class="about-stats fade-in">
-            <div class="stat-item">
-                <span class="stat-number" data-count="6">0</span>
-                <span class="stat-label">Featured Projects</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number" data-count="30">0</span>
-                <span class="stat-label">Technologies</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number" data-count="2">0</span>
-                <span class="stat-label">Degrees</span>
-            </div>
-             <div class="stat-item">
-                <span class="stat-number" data-count="3">0</span>
-                <span class="stat-label">Recognitions</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education" class="section">
-        <h2 class="fade-in">Education</h2>
-        <div class="timeline">
-            <div class="edu-item fade-in">
-                <h3>Master 2 in Computer Science</h3>
-                <p><strong>University of Algiers</strong> • 2026</p>
-                <p>Specialization: <strong>Intelligent Computer Systems Engineering</strong></p>
-                <p class="edu-desc">Focus on AI, intelligent systems, software engineering, and web technologies.</p>
-            </div>
-            <div class="edu-item fade-in">
-                <h3>Bachelor's Degree in Computer Science</h3>
-                <p><strong>University of Algiers</strong> • 2024</p>
-                <p class="edu-desc">Strong foundation in programming, algorithms, and software development.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="skills" class="section">
-        <h2>Technical Skills</h2>
-        
-            <div class="expertise-grid">
-        <article class="expertise-card reveal"><div class="expertise-icon"><i class="fa-solid fa-robot"></i></div><h3>AI & Intelligent Systems</h3><p>Building AI-powered features and retrieval-based assistants.</p><div class="tag-list"><span>Machine Learning</span><span>RAG</span><span>LLMs</span><span>Sentence Transformers</span><span>ChromaDB</span><span>DeepEval</span><span>Computer Vision</span></div></article>
-        <article class="expertise-card reveal"><div class="expertise-icon"><i class="fa-solid fa-layer-group"></i></div><h3>Web & Mobile</h3><p>Creating responsive web experiences and cross-platform applications.</p><div class="tag-list"><span>Flutter</span><span>Dart</span><span>Next.js</span><span>React</span><span>JavaScript</span><span>Angular</span><span>HTML</span><span>CSS</span></div></article>
-        <article class="expertise-card reveal"><div class="expertise-icon"><i class="fa-solid fa-server"></i></div><h3>Backend & Data</h3><p>Designing APIs, application services, and data-driven systems.</p><div class="tag-list"><span>Python</span><span>FastAPI</span><span>Java</span><span>Spring Boot</span><span>Firebase</span><span>Supabase</span><span>MySQL</span><span>MongoDB</span></div></article>
-        <article class="expertise-card reveal"><div class="expertise-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><h3>Engineering & Tools</h3><p>Applying reliable development workflows and engineering practices.</p><div class="tag-list"><span>Git</span><span>GitHub</span><span>Docker</span><span>REST APIs</span><span>OpenGL</span><span>C++</span><span>Figma</span></div></article>
-      </div>
-
-           
-
-            
-    
-    </section>
-
-    <!-- Projects -->
-  
-    <section class="section section-muted" id="projects">
-        <div class="container">
-            <h2 class="fade-in" style="margin-bottom: 3.5rem;">Featured Projects</h2>
-            <div class="projects-grid fade-in">
-                <!-- Featured: Beez AI -->
-                <article class="project-card project-featured">
-                    <div class="project-visual">
-                        <div class="visual-topline"><span>FEATURED PROJECT</span><span>01 / 06</span></div>
-                        <div class="beez-mark">
-                            
-                            <strong>Beez<span>AI</span></strong>
-                        </div>
-                        <div class="visual-bottomline"><span>SMART BEEKEEPING ECOSYSTEM</span><span>2026</span></div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-meta"><span>STARTUP PROJECT</span><span>2026</span></div>
-                        <h3>Beez AI — Smart Beehive Management</h3>
-                        <p>A cross-platform ecosystem helping beekeepers manage apiaries, monitor hive activity, track inspections and treatments, and understand their operations. Includes a RAG-based beekeeping assistant.</p>
-                        <div class="tag-list">
-                            <span>Flutter</span><span>Next.js</span><span>Firebase</span>
-                            <span>FastAPI</span><span>Groq API</span><span>ChromaDB</span><span>RAG</span>
-                        </div>
-                        <div class="project-result"><i class="fa-solid fa-trophy"></i> Defended with 19.5/20 — Excellent</div>
-                    </div>
-                </article>
-
-                <!-- Hugo -->
-                <article class="project-card">
-                    <div class="project-visual hugo-visual">
-                        <div class="visual-topline"><span>PERSONAL PROJECT</span><span>02 / 06</span></div>
-                        <i class="fa-solid fa-chart-line abstract-icon"></i>
-                        <div class="visual-bottomline"><span>PORTFOLIO TRACKING • MULTI-EXCHANGE • READ-ONLY</span><span>IN DEVELOPMENT</span></div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-meta"><span>FINTECH / MOBILE</span><span>IN DEVELOPMENT</span></div>
-                        <h3>Hugo — Crypto Portfolio Dashboard</h3>
-                        <p>
-                            A Flutter application designed to aggregate and display crypto holdings across supported exchanges through encrypted read-only APIs — tracking total value, daily PnL, and trade history. Privacy-first with balance hiding, EN/AR support, and a built-in AI assistant. Keys can never trade or withdraw.
-                        </p>
-                        <div class="tag-list">
-                            <span>Flutter</span><span>Dart</span><span>REST API</span>
-                            <span>Firebase</span><span>Python</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Event Management -->
-                <article class="project-card">
-                    <div class="project-visual event-visual">
-                        <div class="visual-topline"><span>ACADEMIC PROJECT</span><span>03 / 06</span></div>
-                        <i class="fa-solid fa-calendar-check abstract-icon"></i>
-                        <div class="visual-bottomline"><span>EVENT MANAGEMENT PLATFORM</span><span>FULL-STACK</span></div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-meta"><span>FULL-STACK / MICROSERVICES</span><span>ACADEMIC</span></div>
-                        <h3>Event Management Platform</h3>
-                        <p>A platform for organizing events, managing registrations, and supporting organizer and participant workflows through a microservices architecture.</p>
-                        <div class="tag-list">
-                            <span>Spring Boot</span><span>Angular</span><span>JWT</span>
-                            <span>MySQL</span><span>Microservices</span>
-                        </div>
-                        <a href="https://github.com/Haninehr/Event-Management-Web-Application" class="project-link" target="_blank" rel="noopener noreferrer">View source <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- 3D Renderer -->
-                <article class="project-card">
-                    <div class="project-visual graphics-visual">
-                        <div class="visual-topline"><span>ACADEMIC PROJECT</span><span>04 / 06</span></div>
-                        <i class="fa-solid fa-cube abstract-icon"></i>
-                        <div class="visual-bottomline"><span>REAL-TIME 3D GRAPHICS</span><span>COMPUTER GRAPHICS</span></div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-meta"><span>COMPUTER GRAPHICS</span><span>ACADEMIC</span></div>
-                        <h3>3D Realistic Scene Renderer</h3>
-                        <p>An interactive 3D bedroom scene featuring textured objects, model loading, and lighting, implemented using OpenGL and C++.</p>
-                        <div class="tag-list">
-                            <span>C++</span><span>OpenGL</span><span>GLM</span><span>GLEW</span>
-                        </div>
-                        <a href="https://github.com/Haninehr/3D-Realistic-Scene-Project" class="project-link" target="_blank" rel="noopener noreferrer">View source <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- Food Waste -->
-                <article class="project-card">
-                    <div class="project-visual food-visual">
-                        <div class="visual-topline"><span>ACADEMIC PROJECT</span><span>05 / 06</span></div>
-                        <i class="fa-solid fa-leaf abstract-icon"></i>
-                        <div class="visual-bottomline"><span>SUSTAINABLE FOOD MANAGEMENT</span><span>WEB APPLICATION</span></div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-meta"><span>WEB APPLICATION</span><span>ACADEMIC</span></div>
-                        <h3>Smart Food Waste Reduction</h3>
-                        <p>A web platform for household food inventory, stock tracking, shopping-list generation, and recipe recommendations to help reduce food waste.</p>
-                        <div class="tag-list">
-                            <span>PHP</span><span>MySQL</span><span>jQuery</span>
-                            <span>HTML</span><span>CSS</span>
-                        </div>
-                    </div>
-                </article>
-
-                     <!-- 3D Solar System Simulation -->
-<article class="project-card">
-    <div class="project-visual solar-visual">
-        <div class="visual-topline"><span>ACADEMIC PROJECT</span><span>06 / 06</span></div>
-        <i class="fa-solid fa-earth-americas abstract-icon"></i>
-        <div class="visual-bottomline"><span>COMPUTER GRAPHICS</span><span>2025</span></div>
-    </div>
-    <div class="project-info">
-        <div class="project-meta"><span>COMPUTER GRAPHICS</span><span>2025</span></div>
-        <h3>3D Solar System Simulation</h3>
-        <p>An interactive 3D solar system simulation featuring 8K/4K/2K textured planets, Earth day/night cycle with city lights and clouds, Saturn&rsquo;s rings, Venus atmosphere, orbiting Moon and satellites, Milky Way skybox, orbit-line toggling, and free/auto camera modes.</p>
-        <div class="tag-list">
-            <span>C++</span><span>OpenGL</span><span>GLUT</span>
-            <span>GLU</span><span>stb_image</span>
-        </div>
-        <a href="https://github.com/Haninehr/Solar-System-Project" class="project-link" target="_blank" rel="noopener noreferrer">View source <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-</article>
-            </div>
-        </div>
-   
-    </section>
-
-    
-
-    <!-- QR Code Share Modal -->
-    <div id="qr-modal" class="modal">
-        <div class="modal-content qr-modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title"><i class="fas fa-qrcode"></i> Share Portfolio</h2>
-                <span class="modal-close" id="qr-modal-close">&times;</span>
-            </div>
-            <div class="modal-body qr-modal-body">
-                <p class="qr-hint">Scan this QR code to open this portfolio on your device</p>
-                <!-- Update the src below to match your QR code PNG filename -->
-                <img src="./assets/qr-code.png" alt="Portfolio QR Code" class="qr-image" id="qr-image">
-                <p class="qr-url" id="qr-url"></p>
-                <button class="btn btn-primary" id="download-qr">
-                    <i class="fas fa-download"></i> Download QR Code
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- CV Viewer Modal -->
-    <div id="cv-modal" class="modal" role="dialog" aria-modal="true" aria-label="My CV">
-        <div class="modal-content cv-modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title"><i class="fas fa-file-alt"></i> My CV</h2>
-                <span class="modal-close" id="cv-modal-close">&times;</span>
-            </div>
-
-            <div class="modal-body cv-modal-body icv-body">
-                <!-- Interactive CV -->
-                <div class="icv-wrap" id="icv-interactive">
-                    <!-- Profile strip -->
-                    <div class="icv-profile">
-                        <img src="./assets/me.jpg" alt="Rouibah Hanine" class="icv-avatar" />
-                        <div class="icv-profile-info">
-                            <h3 class="icv-name">Rouibah Hanine</h3>
-                            <p class="icv-role">M.Sc. Computer Science (ISII) &middot; Full-Stack, Mobile &amp; AI</p>
-                            <div class="icv-contact" id="icv-contact"></div>
-                        </div>
-                    </div>
-
-                    <!-- Section Tabs -->
-                    <div class="icv-tabs icv-no-print" role="tablist" aria-label="CV Sections">
-                        <button type="button" class="icv-tab is-active" data-icv-tab="overview" role="tab" aria-selected="true">Overview</button>
-                        <button type="button" class="icv-tab" data-icv-tab="projects" role="tab" aria-selected="false">Projects</button>
-                        <button type="button" class="icv-tab" data-icv-tab="education" role="tab" aria-selected="false">Education</button>
-                        <button type="button" class="icv-tab" data-icv-tab="skills" role="tab" aria-selected="false">Skills</button>
-                        <button type="button" class="icv-tab" data-icv-tab="pdf" role="tab" aria-selected="false">Original PDF</button>
-                    </div>
-
-                    <!-- Tab Panels (all visible when printing) -->
-                    <div class="icv-panels">
-                        <div class="icv-panel is-active" data-icv-panel="overview" id="icv-panel-overview"></div>
-                        <div class="icv-panel" data-icv-panel="projects" id="icv-panel-projects"></div>
-                        <div class="icv-panel" data-icv-panel="education" id="icv-panel-education"></div>
-                        <div class="icv-panel" data-icv-panel="skills" id="icv-panel-skills"></div>
-                        <div class="icv-panel icv-panel-pdf icv-no-print" data-icv-panel="pdf">
-                            <iframe src="./assets/cv.pdf" id="cv-iframe" title="CV Viewer"></iframe>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cv-modal-footer icv-no-print">
-                <button type="button" class="btn btn-secondary" id="icv-print-btn">
-                    <i class="fas fa-print"></i> Print
-                </button>
-                <a href="./assets/cv.pdf" class="btn btn-primary" download="Rouibah-Hanine-CV.pdf">
-                    <i class="fas fa-download"></i> Download PDF
-                </a>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Recognitions / Achievements -->
-<section id="recognitions" class="section">
-    <h2 class="fade-in">Recognitions</h2>
-    <p class="recog-subtitle fade-in">
-        Selected national competition honors, official startup certifications, and academic distinctions earned at the University of Algiers 1.
-    </p>
-
-    <!-- Category Filter Tabs -->
-    <div class="recog-filter-bar fade-in" role="tablist" aria-label="Filter recognitions">
-        <button type="button" role="tab" aria-selected="true" class="recog-filter-btn is-active" data-recog-filter="all">All</button>
-        <button type="button" role="tab" aria-selected="false" class="recog-filter-btn" data-recog-filter="awards">Awards</button>
-        <button type="button" role="tab" aria-selected="false" class="recog-filter-btn" data-recog-filter="certifications">Certifications</button>
-        <button type="button" role="tab" aria-selected="false" class="recog-filter-btn" data-recog-filter="academic">Academic</button>
-    </div>
-
-    <!-- Certificate Cards -->
-    <div class="recog-certs-grid fade-in" id="recog-certs-grid">
-        <article class="recog-cert-card" data-recog-category="awards">
-            <button
-                type="button"
-                class="recog-preview-btn"
-                data-cert-open
-                data-cert-src="./assets/certificate-protomarket.jpeg"
-                data-cert-title="ProtoMarket II National Winner"
-                data-cert-meta="National Award · University of Algiers 1 Business Incubator · 2026 · 2nd Edition"
-                data-cert-desc="Winner of the 2nd edition of the National Challenge for Marketable Prototype Funding (ProtoMarket 2), recognizing innovation and entrepreneurship for the Beez AI smart beekeeping ecosystem."
-                data-cert-download="protomarket-2-certificate.jpg"
-                aria-label="View full certificate for ProtoMarket II National Winner"
-            >
-                <img src="./assets/certificate-protomarket.jpeg" alt="ProtoMarket 2 National Competition Winner certificate" class="recog-preview-img" loading="lazy" />
-                <span class="recog-preview-scrim" aria-hidden="true">
-                    <span>Inspect certificate</span>
-                    <i class="fa-solid fa-expand"></i>
-                </span>
-            </button>
-
-            <div class="recog-card-body">
-                <div class="recog-meta-line">
-                    <span class="recog-meta-accent">National Award</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>2026</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>2nd Edition</span>
-                </div>
-                <h3>ProtoMarket II National Winner</h3>
-                <p>
-                    Winner of the 2nd edition of the National Challenge for Marketable Prototype Funding (ProtoMarket 2), recognizing innovation and entrepreneurship for the <strong>Beez AI</strong> smart beekeeping ecosystem.
-                </p>
-                <div class="recog-card-footer">
-                    <span class="recog-issuer">University of Algiers 1 Business Incubator</span>
-                    <button
-                        type="button"
-                        class="recog-action-btn"
-                        data-cert-open
-                        data-cert-src="./assets/certificate-protomarket.jpeg"
-                        data-cert-title="ProtoMarket II National Winner"
-                        data-cert-meta="National Award · University of Algiers 1 Business Incubator · 2026 · 2nd Edition"
-                        data-cert-desc="Winner of the 2nd edition of the National Challenge for Marketable Prototype Funding (ProtoMarket 2), recognizing innovation and entrepreneurship for the Beez AI smart beekeeping ecosystem."
-                        data-cert-download="protomarket-2-certificate.jpg"
-                    >
-                        View certificate <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-        </article>
-
-        <article class="recog-cert-card" data-recog-category="certifications">
-            <button
-                type="button"
-                class="recog-preview-btn"
-                data-cert-open
-                data-cert-src="./assets/certificate-startup.png"
-                data-cert-title="Economic Enterprise Project Certificate"
-                data-cert-meta="Official Certification · University of Algiers 1 · Decree No. 1275 · Ref. 2026/007"
-                data-cert-desc="Awarded official startup project status under Ministerial Decree No. 1275 (An Innovation Patent / A Startup Diploma) and Circular No. 001 for defending Beez AI as an economic enterprise thesis."
-                data-cert-download="decree-1275-certificate.png"
-                aria-label="View full certificate for Economic Enterprise Project Certificate"
-            >
-                <img src="./assets/certificate-startup.png" alt="Economic Enterprise Project certificate under Decree No. 1275" class="recog-preview-img" loading="lazy" />
-                <span class="recog-preview-scrim" aria-hidden="true">
-                    <span>Inspect certificate</span>
-                    <i class="fa-solid fa-expand"></i>
-                </span>
-            </button>
-
-            <div class="recog-card-body">
-                <div class="recog-meta-line">
-                    <span class="recog-meta-accent">Official Certification</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>Dec 2026</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>Ref. 2026/007</span>
-                </div>
-                <h3>Economic Enterprise Project Certificate</h3>
-                <p>
-                    Awarded official startup project status under Ministerial Decree No. 1275 (&ldquo;An Innovation Patent / A Startup Diploma&rdquo;) and Circular No. 001 for defending <strong>Beez AI</strong> as an economic enterprise thesis.
-                </p>
-                <div class="recog-card-footer">
-                    <span class="recog-issuer">University of Algiers 1 &middot; Decree No. 1275</span>
-                    <button
-                        type="button"
-                        class="recog-action-btn"
-                        data-cert-open
-                        data-cert-src="./assets/certificate-startup.png"
-                        data-cert-title="Economic Enterprise Project Certificate"
-                        data-cert-meta="Official Certification · University of Algiers 1 · Decree No. 1275 · Ref. 2026/007"
-                        data-cert-desc="Awarded official startup project status under Ministerial Decree No. 1275 (An Innovation Patent / A Startup Diploma) and Circular No. 001 for defending Beez AI as an economic enterprise thesis."
-                        data-cert-download="decree-1275-certificate.png"
-                    >
-                        View certificate <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-        </article>
-    </div>
-
-    <!-- Academic Distinction Cards -->
-    <div class="recog-honors-grid fade-in" id="recog-honors-grid">
-        <article class="recog-honor-card" data-recog-category="academic">
-            <div class="recog-score-block">
-                <span class="recog-score-value">19.5</span>
-                <span class="recog-score-scale">/ 20</span>
-            </div>
-            <div class="recog-honor-content">
-                <div class="recog-meta-line">
-                    <span class="recog-meta-accent">Academic Distinction</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>June 2026</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>Beez AI</span>
-                </div>
-                <h3>Master&apos;s Final Year Project Defense</h3>
-                <p>
-                    Defended with top honors (&ldquo;Excellent&rdquo;) for architecting and delivering <strong>Beez AI</strong> &mdash; a full-stack, mobile, and RAG-based intelligent beekeeping ecosystem.
-                </p>
-            </div>
-        </article>
-
-        <article class="recog-honor-card" data-recog-category="academic">
-            <div class="recog-score-block">
-                <span class="recog-score-value">17.04</span>
-                <span class="recog-score-scale">/ 20</span>
-            </div>
-            <div class="recog-honor-content">
-                <div class="recog-meta-line">
-                    <span class="recog-meta-accent">Academic Excellence</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>2026</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>ISII</span>
-                </div>
-                <h3>Master&apos;s Degree (M2) Overall Standing</h3>
-                <p>
-                    Graduated in Intelligent Computer Systems Engineering (ISII) with sustained academic excellence across artificial intelligence, distributed software, and systems engineering.
-                </p>
-            </div>
-        </article>
-    </div>
-
-    <!-- Summary Strip -->
-    <div class="recog-summary-strip fade-in" aria-label="Recognition summary">
-        <div class="recog-summary-item">
-            <strong>1st</strong>
-            <span>ProtoMarket II Winner</span>
-        </div>
-        <div class="recog-summary-item">
-            <strong>1275</strong>
-            <span>Startup Decree Label</span>
-        </div>
-        <div class="recog-summary-item">
-            <strong>19.5/20</strong>
-            <span>Final Year Defense</span>
-        </div>
-        <div class="recog-summary-item">
-            <strong>17.04/20</strong>
-            <span>M.Sc. Overall Average</span>
-        </div>
-    </div>
+</div>
+</nav>
+<section id=home class=hero>
+<div class="hero-content fade-in">
+<div class=profile-pic-wrapper tabindex=0>
+<div class=profile-pic-inner>
+<div class=profile-pic-front>
+<img src=./assets/me.jpg alt="Rouibah Hanine" class=profile-pic>
+</div>
+<div class=profile-pic-back aria-hidden=true>
+<img src=./assets/signature-white.png alt="" class="sig-back sig-back-white">
+<img src=./assets/signature-black.png alt="" class="sig-back sig-back-black">
+</div>
+</div>
+</div>
+<h1 data-i18n=hero.greeting>Hi, I'm Rouibah Hanine</h1>
+<p class=title>
+<span class=typing-text id=typing-text></span><span class=cursor-blink></span>
+</p>
+<p class=tagline data-i18n=hero.tagline>Full-stack &amp; mobile developer passionate about building intelligent systems, scalable applications, and innovative solutions with clean, efficient code.</p>
+<div class=hero-buttons>
+<a href=#projects class="btn btn-primary"><i class="fas fa-rocket"></i> <span data-i18n=hero.viewProjects>View My Projects</span></a>
+<a href=./assets/cv.pdf class="btn btn-secondary" download><i class="fas fa-download"></i> <span data-i18n=hero.downloadCv>Download CV</span></a>
+</div>
+<div class=social-links>
+<a href=https://github.com/Haninehr target=_blank rel="noopener noreferrer" aria-label=GitHub><i class="fab fa-github"></i></a>
+<a href=https://www.linkedin.com/in/rouibah-hanine-305930318/ target=_blank rel="noopener noreferrer" aria-label=LinkedIn><i class="fab fa-linkedin"></i></a>
+<a href=mailto:Rouibah.Hanine@gmail.com aria-label=Email><i class="fas fa-envelope"></i></a>
+<a href=https://x.com/Hanine_Rouibah target=_blank rel="noopener noreferrer" aria-label=Twitter><i class="fab fa-x-twitter"></i></a>
+<a href=https://bsky.app/profile/hrouibah.bsky.social target=_blank rel="noopener noreferrer" aria-label=Bluesky><i class="fa-brands fa-bluesky"></i></a>
+</div>
+</div>
+<img src=./assets/signature-white.png alt=Signature class="signature signature-white">
+<img src=./assets/signature-black.png alt=Signature class="signature signature-black">
 </section>
-
-<!-- Certificate Lightbox Modal -->
-<div id="cert-lightbox" class="modal" role="dialog" aria-modal="true" aria-labelledby="cert-lightbox-title">
-    <div class="modal-content cert-lightbox-content">
-        <div class="modal-header">
-            <h2 class="modal-title" id="cert-lightbox-title">
-                <i class="fa-solid fa-award" style="color: var(--primary);"></i>
-                <span id="cert-lightbox-title-text">Certificate</span>
-            </h2>
-            <button type="button" class="modal-close" id="cert-lightbox-close" aria-label="Close certificate preview">&times;</button>
-        </div>
-        <div class="cert-lightbox-body">
-            <img id="cert-lightbox-img" src="" alt="" class="cert-lightbox-img" />
-            <div class="cert-lightbox-caption">
-                <div class="recog-meta-line" id="cert-lightbox-meta" style="justify-content: center; margin-bottom: 6px;"></div>
-                <p id="cert-lightbox-desc" style="margin: 0;"></p>
-            </div>
-        </div>
-        <div class="cv-modal-footer">
-            <button type="button" class="btn btn-secondary" id="cert-lightbox-zoom">
-                <i class="fa-solid fa-magnifying-glass-plus"></i> Zoom in
-            </button>
-            <a id="cert-lightbox-download" href="#" download class="btn btn-primary">
-                <i class="fa-solid fa-download"></i> Download certificate
-            </a>
-        </div>
-    </div>
+<section id=about class=section>
+<h2 class=fade-in data-i18n=about.title>About Me</h2>
+<p class="about-text fade-in" data-i18n-html=about.p1>
+I'm a Computer Science graduate from the <strong>University of Algiers 1</strong>, specializing in <strong>Information Systems Engineering (ISII)</strong>.
+</p>
+<p class="about-text fade-in" data-i18n=about.p2>
+My work sits at the intersection of software engineering and artificial intelligence. I enjoy designing complete products, building their frontend and backend, and integrating AI where it genuinely improves the experience.
+</p>
+<p class="about-text fade-in" data-i18n-html=about.p3>
+My most significant project is <strong>Beez AI,</strong> a startup-oriented smart beekeeping ecosystem developed with my co-founder. It combines hive-management tools with an AI assistant built around retrieval-augmented generation (RAG).
+</p>
+<p class="about-text fade-in" data-i18n=about.p4>
+I'm especially interested in machine learning, intelligent systems, applied research, and building technology with measurable practical value.
+</p>
+<div class="about-stats fade-in">
+<div class=stat-item>
+<span class=stat-number data-count=6>0</span>
+<span class=stat-label data-i18n=about.stats.projects>Featured Projects</span>
 </div>
-    <!--beyond-->
-     <section class="section" id="beyond">
-    <div class="container">
-      <div class="section-heading">
-       
-        <h2>What I'm <span>exploring</span></h2>
-      </div>
-      <div class="interest-row">
-        <div>
-          <i class="fa-solid fa-microscope"></i>
-          <strong>AI Research</strong>
-          <span>Machine learning, RAG evaluation, and intelligent systems.</span>
-        </div>
-        <div>
-          <i class="fa-solid fa-rocket"></i>
-          <strong>Product Building</strong>
-          <span>Turning technical ideas into useful, maintainable products.</span>
-        </div>
-        <div>
-          <i class="fa-brands fa-bitcoin"></i>
-          <strong>Blockchain & Fintech</strong>
-          <span>Exploring digital assets, blockchain ecosystems, and financial technology.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-    <!-- Contact -->
-    <section id="contact" class="section">
-        <h2 class="fade-in">Get In Touch</h2>
-        
-        <div class="contact-cards fade-in">
-            <div class="contact-card">
-                <i class="fas fa-envelope"></i>
-                <h4>Email</h4>
-                <p>Rouibah.Hanine@gmail.com</p>
-            </div>
-            <div class="contact-card">
-                <i class="fas fa-map-marker-alt"></i>
-                <h4>Location</h4>
-                <p>Algiers, Algeria</p>
-            </div>
-            <div class="contact-card">
-                <i class="fas fa-phone"></i>
-                <h4>Phone</h4>
-                <p>+213 549 404 936</p>
-            </div>
-        </div>
-    </section>
-
-
-    <footer>
-        <div class="footer-content">
-            <p class="copyright">&copy; 2026 Rouibah Hanine. Made with ❤️ in Algiers</p>
-            <p class="last-updated">Last Updated: <span id="last-updated-date"></span></p>
-        </div>
-    </footer>
-
-    <!-- Floating Buttons -->
-
-    <button class="floating-btn chat-btn" id="chat-btn" aria-label="Ask me anything">
-        <span class="chat-btn-icon" style="    font-weight: 800;
-    letter-spacing: 1.2px;">AI</span>
-        
-    </button>
-
-    <button class="floating-btn cv-btn" id="view-cv-btn" aria-label="View Interactive CV" title="Open Interactive CV">
-        <i class="fas fa-eye"></i>
-    </button>
-
-    <button class="share-btn" id="share-btn" aria-label="Share portfolio">
-        <i class="fas fa-share-alt"></i>
-    </button>
-
-    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- Chat Widget -->
-    <div id="chat-widget" class="chat-widget" aria-hidden="true">
-        <div class="chat-header">
-            <div class="chat-header-info">
-                <div class="chat-avatar">
-                    <img src="./assets/robot.jpg" width="42px" style="border-radius: 10px;">
-                </div>
-                <div>
-                    <h3>Ask me anything</h3>
-                    <span class="chat-status"><span class="status-dot"></span> Online</span>
-                </div>
-            </div>
-            <button class="chat-close" id="chat-close" aria-label="Close chat">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <div class="chat-messages" id="chat-messages">
-            <div class="chat-message bot">
-                <div class="message-avatar"><span class="chat-btn-icon" style="    font-weight: 800;
-    letter-spacing: 1.2px;">AI</span></div>
-                <div class="message-bubble">
-                    <div class="message-content markdown"><p>Hi! I'm Hanine's AI assistant. Ask me anything about his background, projects, skills, or Beez AI.</p></div>
-                    <span class="message-time">Just now</span>
-                </div>
-            </div>
-            <div class="chat-suggestions" id="chat-suggestions">
-                <button class="suggestion-chip" data-question="What is Beez AI?">What is Beez AI?</button>
-                <button class="suggestion-chip" data-question="Tell me about your skills">Your skills</button>
-                <button class="suggestion-chip" data-question="What are you currently working on?">Current work</button>
-            </div>
-        </div>
-        <div class="chat-input-area">
-            <div class="chat-input-wrapper">
-                <input type="text" id="chat-input" placeholder="Type your question..." autocomplete="off" maxlength="500" />
-                <button id="chat-send" aria-label="Send message" disabled>
-                    <i class="fas fa-paper-plane"></i>
-                </button>
-            </div>
-            <p class="chat-disclaimer">AI responses powered by Groq • May contain errors</p>
-        </div>
-    </div>
-
-    <script src="./script.js" defer></script>
-    <script type="application/ld+json">
-{
+<div class=stat-item>
+<span class=stat-number data-count=30>0</span>
+<span class=stat-label data-i18n=about.stats.technologies>Technologies</span>
+</div>
+<div class=stat-item>
+<span class=stat-number data-count=2>0</span>
+<span class=stat-label data-i18n=about.stats.degrees>Degrees</span>
+</div>
+<div class=stat-item>
+<span class=stat-number data-count=3>0</span>
+<span class=stat-label data-i18n=about.stats.recognitions>Recognitions</span>
+</div>
+</div>
+</section>
+<section id=education class=section>
+<h2 class=fade-in data-i18n=education.title>Education</h2>
+<div class=timeline>
+<div class="edu-item fade-in">
+<h3 data-i18n=education.m2.degree>Master 2 in Computer Science</h3>
+<p data-i18n-html=education.m2.school><strong>University of Algiers</strong> • 2026</p>
+<p data-i18n-html=education.m2.spec>Specialization: <strong>Intelligent Computer Systems Engineering</strong></p>
+<p class=edu-desc data-i18n=education.m2.desc>Focus on AI, intelligent systems, software engineering, and web technologies.</p>
+</div>
+<div class="edu-item fade-in">
+<h3 data-i18n=education.bSc.degree>Bachelor's Degree in Computer Science</h3>
+<p data-i18n-html=education.bSc.school><strong>University of Algiers</strong> • 2024</p>
+<p class=edu-desc data-i18n=education.bSc.desc>Strong foundation in programming, algorithms, and software development.</p>
+</div>
+</div>
+</section>
+<section id=skills class=section>
+<h2 data-i18n=skills.title>Technical Skills</h2>
+<div class=expertise-grid>
+<article class="expertise-card reveal">
+<div class=expertise-icon><i class="fa-solid fa-robot"></i></div>
+<h3 data-i18n=skills.ai.title>AI &amp; Intelligent Systems</h3>
+<p data-i18n=skills.ai.desc>Building AI-powered features and retrieval-based assistants.</p>
+<div class=tag-list><span>Machine Learning</span><span>RAG</span><span>LLMs</span><span>Sentence Transformers</span><span>ChromaDB</span><span>DeepEval</span><span>Computer Vision</span></div>
+</article>
+<article class="expertise-card reveal">
+<div class=expertise-icon><i class="fa-solid fa-layer-group"></i></div>
+<h3 data-i18n=skills.web.title>Web &amp; Mobile</h3>
+<p data-i18n=skills.web.desc>Creating responsive web experiences and cross-platform applications.</p>
+<div class=tag-list><span>Flutter</span><span>Dart</span><span>Next.js</span><span>React</span><span>JavaScript</span><span>Angular</span><span>HTML</span><span>CSS</span></div>
+</article>
+<article class="expertise-card reveal">
+<div class=expertise-icon><i class="fa-solid fa-server"></i></div>
+<h3 data-i18n=skills.backend.title>Backend &amp; Data</h3>
+<p data-i18n=skills.backend.desc>Designing APIs, application services, and data-driven systems.</p>
+<div class=tag-list><span>Python</span><span>FastAPI</span><span>Java</span><span>Spring Boot</span><span>Firebase</span><span>Supabase</span><span>MySQL</span><span>MongoDB</span></div>
+</article>
+<article class="expertise-card reveal">
+<div class=expertise-icon><i class="fa-solid fa-screwdriver-wrench"></i></div>
+<h3 data-i18n=skills.tools.title>Engineering &amp; Tools</h3>
+<p data-i18n=skills.tools.desc>Applying reliable development workflows and engineering practices.</p>
+<div class=tag-list><span>Git</span><span>GitHub</span><span>Docker</span><span>REST APIs</span><span>OpenGL</span><span>C++</span><span>Figma</span></div>
+</article>
+</div>
+</section>
+<section class="section section-muted" id=projects>
+<div class=container>
+<h2 class=fade-in style=margin-bottom:3.5rem data-i18n=projects.title>Featured Projects</h2>
+<div class="projects-grid fade-in">
+<article class="project-card project-featured">
+<div class=project-visual>
+<div class=visual-topline><span data-i18n=projects.beez.topLeft>FEATURED PROJECT</span><span>01 / 06</span></div>
+<div class=beez-mark><strong>Beez<span>AI</span></strong></div>
+<div class=visual-bottomline><span data-i18n=projects.beez.botLeft>SMART BEEKEEPING ECOSYSTEM</span><span>2026</span></div>
+</div>
+<div class=project-info>
+<div class=project-meta><span data-i18n=projects.beez.metaLeft>STARTUP PROJECT</span><span>2026</span></div>
+<h3 data-i18n=projects.beez.title>Beez AI — Smart Beehive Management</h3>
+<p data-i18n=projects.beez.desc>A cross-platform ecosystem helping beekeepers manage apiaries, monitor hive activity, track inspections and treatments, and understand their operations. Includes a RAG-based beekeeping assistant.</p>
+<div class=tag-list>
+<span>Flutter</span><span>Next.js</span><span>Firebase</span><span>FastAPI</span><span>Groq API</span><span>ChromaDB</span><span>RAG</span>
+</div>
+<div class=project-result><i class="fa-solid fa-trophy"></i> <span data-i18n=projects.beez.result>Defended with 19.5/20 — Excellent</span></div>
+</div>
+</article>
+<article class=project-card>
+<div class="project-visual hugo-visual">
+<div class=visual-topline><span data-i18n=projects.hugo.topLeft>PERSONAL PROJECT</span><span>02 / 06</span></div>
+<i class="fa-solid fa-chart-line abstract-icon"></i>
+<div class=visual-bottomline><span data-i18n=projects.hugo.botLeft>PORTFOLIO TRACKING • MULTI-EXCHANGE • READ-ONLY</span><span data-i18n=projects.hugo.status>IN DEVELOPMENT</span></div>
+</div>
+<div class=project-info>
+<div class=project-meta><span data-i18n=projects.hugo.metaLeft>FINTECH / MOBILE</span><span data-i18n=projects.hugo.status>IN DEVELOPMENT</span></div>
+<h3 data-i18n=projects.hugo.title>Hugo — Crypto Portfolio Dashboard</h3>
+<p data-i18n=projects.hugo.desc>A Flutter application designed to aggregate and display crypto holdings across supported exchanges through encrypted read-only APIs — tracking total value, daily PnL, and trade history. Privacy-first with balance hiding, EN/AR support, and a built-in AI assistant. Keys can never trade or withdraw.</p>
+<div class=tag-list>
+<span>Flutter</span><span>Dart</span><span>REST API</span><span>Firebase</span><span>Python</span>
+</div>
+</div>
+</article>
+<article class=project-card>
+<div class="project-visual event-visual">
+<div class=visual-topline><span data-i18n=projects.event.topLeft>ACADEMIC PROJECT</span><span>03 / 06</span></div>
+<i class="fa-solid fa-calendar-check abstract-icon"></i>
+<div class=visual-bottomline><span data-i18n=projects.event.botLeft>EVENT MANAGEMENT PLATFORM</span><span>FULL-STACK</span></div>
+</div>
+<div class=project-info>
+<div class=project-meta><span data-i18n=projects.event.metaLeft>FULL-STACK / MICROSERVICES</span><span data-i18n=projects.academic>ACADEMIC</span></div>
+<h3 data-i18n=projects.event.title>Event Management Platform</h3>
+<p data-i18n=projects.event.desc>A platform for organizing events, managing registrations, and supporting organizer and participant workflows through a microservices architecture.</p>
+<div class=tag-list>
+<span>Spring Boot</span><span>Angular</span><span>JWT</span><span>MySQL</span><span>Microservices</span>
+</div>
+<a href=https://github.com/Haninehr/Event-Management-Web-Application class=project-link target=_blank rel="noopener noreferrer"><span data-i18n=projects.viewSource>View source</span> <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</article>
+<article class=project-card>
+<div class="project-visual graphics-visual">
+<div class=visual-topline><span data-i18n=projects.renderer.topLeft>ACADEMIC PROJECT</span><span>04 / 06</span></div>
+<i class="fa-solid fa-cube abstract-icon"></i>
+<div class=visual-bottomline><span data-i18n=projects.renderer.botLeft>REAL-TIME 3D GRAPHICS</span><span data-i18n=projects.graphics>COMPUTER GRAPHICS</span></div>
+</div>
+<div class=project-info>
+<div class=project-meta><span data-i18n=projects.graphics>COMPUTER GRAPHICS</span><span data-i18n=projects.academic>ACADEMIC</span></div>
+<h3 data-i18n=projects.renderer.title>3D Realistic Scene Renderer</h3>
+<p data-i18n=projects.renderer.desc>An interactive 3D bedroom scene featuring textured objects, model loading, and lighting, implemented using OpenGL and C++.</p>
+<div class=tag-list>
+<span>C++</span><span>OpenGL</span><span>GLM</span><span>GLEW</span>
+</div>
+<a href=https://github.com/Haninehr/3D-Realistic-Scene-Project class=project-link target=_blank rel="noopener noreferrer"><span data-i18n=projects.viewSource>View source</span> <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</article>
+<article class=project-card>
+<div class="project-visual food-visual">
+<div class=visual-topline><span data-i18n=projects.food.topLeft>ACADEMIC PROJECT</span><span>05 / 06</span></div>
+<i class="fa-solid fa-leaf abstract-icon"></i>
+<div class=visual-bottomline><span data-i18n=projects.food.botLeft>SUSTAINABLE FOOD MANAGEMENT</span><span data-i18n=projects.food.botRight>WEB APPLICATION</span></div>
+</div>
+<div class=project-info>
+<div class=project-meta><span data-i18n=projects.food.botRight>WEB APPLICATION</span><span data-i18n=projects.academic>ACADEMIC</span></div>
+<h3 data-i18n=projects.food.title>Smart Food Waste Reduction</h3>
+<p data-i18n=projects.food.desc>A web platform for household food inventory, stock tracking, shopping-list generation, and recipe recommendations to help reduce food waste.</p>
+<div class=tag-list>
+<span>PHP</span><span>MySQL</span><span>jQuery</span><span>HTML</span><span>CSS</span>
+</div>
+</div>
+</article>
+<article class=project-card>
+<div class="project-visual solar-visual">
+<div class=visual-topline><span data-i18n=projects.solar.topLeft>ACADEMIC PROJECT</span><span>06 / 06</span></div>
+<i class="fa-solid fa-earth-americas abstract-icon"></i>
+<div class=visual-bottomline><span data-i18n=projects.graphics>COMPUTER GRAPHICS</span><span>2025</span></div>
+</div>
+<div class=project-info>
+<div class=project-meta><span data-i18n=projects.graphics>COMPUTER GRAPHICS</span><span>2025</span></div>
+<h3 data-i18n=projects.solar.title>3D Solar System Simulation</h3>
+<p data-i18n=projects.solar.desc>An interactive 3D solar system simulation featuring 8K/4K/2K textured planets, Earth day/night cycle with city lights and clouds, Saturn’s rings, Venus atmosphere, orbiting Moon and satellites, Milky Way skybox, orbit-line toggling, and free/auto camera modes.</p>
+<div class=tag-list>
+<span>C++</span><span>OpenGL</span><span>GLUT</span><span>GLU</span><span>stb_image</span>
+</div>
+<a href=https://github.com/Haninehr/Solar-System-Project class=project-link target=_blank rel="noopener noreferrer"><span data-i18n=projects.viewSource>View source</span> <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<div id=qr-modal class=modal>
+<div class="modal-content qr-modal-content">
+<div class=modal-header>
+<h2 class=modal-title><i class="fas fa-qrcode"></i> <span data-i18n=qr.title>Share Portfolio</span></h2>
+<span class=modal-close id=qr-modal-close>&times;</span>
+</div>
+<div class="modal-body qr-modal-body">
+<p class=qr-hint data-i18n=qr.hint>Scan this QR code to open this portfolio on your device</p>
+<img src=./assets/qr-code.png alt="Portfolio QR Code" class=qr-image id=qr-image>
+<p class=qr-url id=qr-url></p>
+<button class="btn btn-primary" id=download-qr>
+<i class="fas fa-download"></i> <span data-i18n=qr.download>Download QR Code</span>
+</button>
+</div>
+</div>
+</div>
+<div id=cv-modal class=modal role=dialog aria-modal=true aria-label="My CV">
+<div class="modal-content cv-modal-content">
+<div class=modal-header>
+<h2 class=modal-title><i class="fas fa-file-alt"></i> <span data-i18n=cv.title>My CV</span></h2>
+<span class=modal-close id=cv-modal-close>&times;</span>
+</div>
+<div class="modal-body cv-modal-body icv-body">
+<div class=icv-wrap id=icv-interactive>
+<div class=icv-profile>
+<img src=./assets/me.jpg alt="Rouibah Hanine" class=icv-avatar>
+<div class=icv-profile-info>
+<h3 class=icv-name data-i18n=cv.name>Rouibah Hanine</h3>
+<p class=icv-role data-i18n=cv.role>M.Sc. Computer Science (ISII) · Full-Stack, Mobile &amp; AI</p>
+<div class=icv-contact id=icv-contact></div>
+</div>
+</div>
+<div class="icv-tabs icv-no-print" role=tablist aria-label="CV Sections">
+<button type=button class="icv-tab is-active" data-icv-tab=overview role=tab aria-selected=true data-i18n=cv.tabs.overview>Overview</button>
+<button type=button class=icv-tab data-icv-tab=projects role=tab aria-selected=false data-i18n=cv.tabs.projects>Projects</button>
+<button type=button class=icv-tab data-icv-tab=education role=tab aria-selected=false data-i18n=cv.tabs.education>Education</button>
+<button type=button class=icv-tab data-icv-tab=skills role=tab aria-selected=false data-i18n=cv.tabs.skills>Skills</button>
+<button type=button class=icv-tab data-icv-tab=pdf role=tab aria-selected=false data-i18n=cv.tabs.pdf>Original PDF</button>
+</div>
+<div class=icv-panels>
+<div class="icv-panel is-active" data-icv-panel=overview id=icv-panel-overview></div>
+<div class=icv-panel data-icv-panel=projects id=icv-panel-projects></div>
+<div class=icv-panel data-icv-panel=education id=icv-panel-education></div>
+<div class=icv-panel data-icv-panel=skills id=icv-panel-skills></div>
+<div class="icv-panel icv-panel-pdf icv-no-print" data-icv-panel=pdf>
+<iframe src=./assets/cv.pdf id=cv-iframe title="CV Viewer"></iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="cv-modal-footer icv-no-print">
+<button type=button class="btn btn-secondary" id=icv-print-btn>
+<i class="fas fa-print"></i> <span data-i18n=cv.print>Print</span>
+</button>
+<a href=./assets/cv.pdf class="btn btn-primary" download=Rouibah-Hanine-CV.pdf>
+<i class="fas fa-download"></i> <span data-i18n=cv.downloadPdf>Download PDF</span>
+</a>
+</div>
+</div>
+</div>
+<section id=recognitions class=section>
+<h2 class=fade-in data-i18n=recognitions.title>Recognitions</h2>
+<p class="recog-subtitle fade-in" data-i18n=recognitions.subtitle>
+Selected national competition honors, official startup certifications, and academic distinctions earned at the University of Algiers 1.
+</p>
+<div class="recog-filter-bar fade-in" role=tablist aria-label="Filter recognitions">
+<button type=button role=tab aria-selected=true class="recog-filter-btn is-active" data-recog-filter=all data-i18n=recognitions.filters.all>All</button>
+<button type=button role=tab aria-selected=false class=recog-filter-btn data-recog-filter=awards data-i18n=recognitions.filters.awards>Awards</button>
+<button type=button role=tab aria-selected=false class=recog-filter-btn data-recog-filter=certifications data-i18n=recognitions.filters.certifications>Certifications</button>
+<button type=button role=tab aria-selected=false class=recog-filter-btn data-recog-filter=academic data-i18n=recognitions.filters.academic>Academic</button>
+</div>
+<div class="recog-certs-grid fade-in" id=recog-certs-grid>
+<article class=recog-cert-card data-recog-category=awards>
+<button type=button class=recog-preview-btn data-cert-open data-cert-id=protomarket data-cert-src=./assets/certificate-protomarket.jpeg data-cert-download=protomarket-2-certificate.jpg aria-label="View full certificate for ProtoMarket II National Winner">
+<img src=./assets/certificate-protomarket.jpeg alt="ProtoMarket 2 National Competition Winner certificate" class=recog-preview-img loading=lazy>
+<span class=recog-preview-scrim aria-hidden=true>
+<span data-i18n=recognitions.inspect>Inspect certificate</span>
+<i class="fa-solid fa-expand"></i>
+</span>
+</button>
+<div class=recog-card-body>
+<div class=recog-meta-line>
+<span class=recog-meta-accent data-i18n=recognitions.proto.accent>National Award</span>
+<span aria-hidden=true>&middot;</span>
+<span>2026</span>
+<span aria-hidden=true>&middot;</span>
+<span data-i18n=recognitions.proto.extra>2nd Edition</span>
+</div>
+<h3 data-i18n=recognitions.proto.title>ProtoMarket II National Winner</h3>
+<p data-i18n-html=recognitions.proto.desc>
+Winner of the 2nd edition of the National Challenge for Marketable Prototype Funding (ProtoMarket 2), recognizing innovation and entrepreneurship for the <strong>Beez AI</strong> smart beekeeping ecosystem.
+</p>
+<div class=recog-card-footer>
+<span class=recog-issuer data-i18n=recognitions.proto.issuer>University of Algiers 1 Business Incubator</span>
+<button type=button class=recog-action-btn data-cert-open data-cert-id=protomarket data-cert-src=./assets/certificate-protomarket.jpeg data-cert-download=protomarket-2-certificate.jpg>
+<span data-i18n=recognitions.view>View certificate</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</article>
+<article class=recog-cert-card data-recog-category=certifications>
+<button type=button class=recog-preview-btn data-cert-open data-cert-id=decree1275 data-cert-src=./assets/certificate-startup.png data-cert-download=decree-1275-certificate.png aria-label="View full certificate for Economic Enterprise Project Certificate">
+<img src=./assets/certificate-startup.png alt="Economic Enterprise Project certificate under Decree No. 1275" class=recog-preview-img loading=lazy>
+<span class=recog-preview-scrim aria-hidden=true>
+<span data-i18n=recognitions.inspect>Inspect certificate</span>
+<i class="fa-solid fa-expand"></i>
+</span>
+</button>
+<div class=recog-card-body>
+<div class=recog-meta-line>
+<span class=recog-meta-accent data-i18n=recognitions.decree.accent>Official Certification</span>
+<span aria-hidden=true>&middot;</span>
+<span data-i18n=recognitions.decree.date>Dec 2026</span>
+<span aria-hidden=true>&middot;</span>
+<span data-i18n=recognitions.decree.extra>Ref. 2026/007</span>
+</div>
+<h3 data-i18n=recognitions.decree.title>Economic Enterprise Project Certificate</h3>
+<p data-i18n-html=recognitions.decree.desc>
+Awarded official startup project status under Ministerial Decree No. 1275 (“An Innovation Patent / A Startup Diploma”) and Circular No. 001 for defending <strong>Beez AI</strong> as an economic enterprise thesis.
+</p>
+<div class=recog-card-footer>
+<span class=recog-issuer data-i18n=recognitions.decree.issuer>University of Algiers 1 · Decree No. 1275</span>
+<button type=button class=recog-action-btn data-cert-open data-cert-id=decree1275 data-cert-src=./assets/certificate-startup.png data-cert-download=decree-1275-certificate.png>
+<span data-i18n=recognitions.view>View certificate</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</article>
+</div>
+<div class="recog-honors-grid fade-in" id=recog-honors-grid>
+<article class=recog-honor-card data-recog-category=academic>
+<div class=recog-score-block>
+<span class=recog-score-value>19.5</span>
+<span class=recog-score-scale>/ 20</span>
+</div>
+<div class=recog-honor-content>
+<div class=recog-meta-line>
+<span class=recog-meta-accent data-i18n=recognitions.defense.accent>Academic Distinction</span>
+<span aria-hidden=true>&middot;</span>
+<span data-i18n=recognitions.defense.date>June 2026</span>
+<span aria-hidden=true>&middot;</span>
+<span>Beez AI</span>
+</div>
+<h3 data-i18n=recognitions.defense.title>Master's Final Year Project Defense</h3>
+<p data-i18n-html=recognitions.defense.desc>
+Defended with top honors (“Excellent”) for architecting and delivering <strong>Beez AI</strong> — a full-stack, mobile, and RAG-based intelligent beekeeping ecosystem.
+</p>
+</div>
+</article>
+<article class=recog-honor-card data-recog-category=academic>
+<div class=recog-score-block>
+<span class=recog-score-value>17.04</span>
+<span class=recog-score-scale>/ 20</span>
+</div>
+<div class=recog-honor-content>
+<div class=recog-meta-line>
+<span class=recog-meta-accent data-i18n=recognitions.standing.accent>Academic Excellence</span>
+<span aria-hidden=true>&middot;</span>
+<span>2026</span>
+<span aria-hidden=true>&middot;</span>
+<span>ISII</span>
+</div>
+<h3 data-i18n=recognitions.standing.title>Master's Degree (M2) Overall Standing</h3>
+<p data-i18n=recognitions.standing.desc>
+Graduated in Intelligent Computer Systems Engineering (ISII) with sustained academic excellence across artificial intelligence, distributed software, and systems engineering.
+</p>
+</div>
+</article>
+</div>
+<div class="recog-summary-strip fade-in" aria-label="Recognition summary">
+<div class=recog-summary-item>
+<strong data-i18n=recognitions.summary.s1Val>1st</strong>
+<span data-i18n=recognitions.summary.s1Label>ProtoMarket II Winner</span>
+</div>
+<div class=recog-summary-item>
+<strong>1275</strong>
+<span data-i18n=recognitions.summary.s2Label>Startup Decree Label</span>
+</div>
+<div class=recog-summary-item>
+<strong>19.5/20</strong>
+<span data-i18n=recognitions.summary.s3Label>Final Year Defense</span>
+</div>
+<div class=recog-summary-item>
+<strong>17.04/20</strong>
+<span data-i18n=recognitions.summary.s4Label>M.Sc. Overall Average</span>
+</div>
+</div>
+</section>
+<div id=cert-lightbox class=modal role=dialog aria-modal=true aria-labelledby=cert-lightbox-title>
+<div class="modal-content cert-lightbox-content">
+<div class=modal-header>
+<h2 class=modal-title id=cert-lightbox-title>
+<i class="fa-solid fa-award" style=color:var(--primary)></i>
+<span id=cert-lightbox-title-text>Certificate</span>
+</h2>
+<button type=button class=modal-close id=cert-lightbox-close aria-label="Close certificate preview">&times;</button>
+</div>
+<div class=cert-lightbox-body>
+<img id=cert-lightbox-img src="" alt="" class=cert-lightbox-img>
+<div class=cert-lightbox-caption>
+<div class=recog-meta-line id=cert-lightbox-meta style=justify-content:center;margin-bottom:6px></div>
+<p id=cert-lightbox-desc style=margin:0></p>
+</div>
+</div>
+<div class=cv-modal-footer>
+<button type=button class="btn btn-secondary" id=cert-lightbox-zoom>
+<i class="fa-solid fa-magnifying-glass-plus"></i> <span data-i18n=recognitions.lightbox.zoomIn>Zoom in</span>
+</button>
+<a id=cert-lightbox-download href=# download class="btn btn-primary">
+<i class="fa-solid fa-download"></i> <span data-i18n=recognitions.lightbox.download>Download certificate</span>
+</a>
+</div>
+</div>
+</div>
+<section class=section id=beyond>
+<div class=container>
+<div class=section-heading>
+<h2 data-i18n-html=beyond.title>What I'm <span>exploring</span></h2>
+</div>
+<div class=interest-row>
+<div>
+<i class="fa-solid fa-microscope"></i>
+<strong data-i18n=beyond.ai.title>AI Research</strong>
+<span data-i18n=beyond.ai.desc>Machine learning, RAG evaluation, and intelligent systems.</span>
+</div>
+<div>
+<i class="fa-solid fa-rocket"></i>
+<strong data-i18n=beyond.product.title>Product Building</strong>
+<span data-i18n=beyond.product.desc>Turning technical ideas into useful, maintainable products.</span>
+</div>
+<div>
+<i class="fa-brands fa-bitcoin"></i>
+<strong data-i18n=beyond.fintech.title>Blockchain &amp; Fintech</strong>
+<span data-i18n=beyond.fintech.desc>Exploring digital assets, blockchain ecosystems, and financial technology.</span>
+</div>
+</div>
+</div>
+</section>
+<section id=contact class=section>
+<h2 class=fade-in data-i18n=contact.title>Get In Touch</h2>
+<div class="contact-cards fade-in">
+<div class=contact-card>
+<i class="fas fa-envelope"></i>
+<h4 data-i18n=contact.email>Email</h4>
+<p>Rouibah.Hanine@gmail.com</p>
+</div>
+<div class=contact-card>
+<i class="fas fa-map-marker-alt"></i>
+<h4 data-i18n=contact.location>Location</h4>
+<p data-i18n=contact.locationValue>Algiers, Algeria</p>
+</div>
+<div class=contact-card>
+<i class="fas fa-phone"></i>
+<h4 data-i18n=contact.phone>Phone</h4>
+<p>+213 549 404 936</p>
+</div>
+</div>
+</section>
+<footer>
+<div class=footer-content>
+<p class=copyright data-i18n=footer.copyright>&copy; 2026 Rouibah Hanine. Made with ❤️ in Algiers</p>
+<p class=last-updated><span data-i18n=footer.lastUpdated>Last Updated:</span> <span id=last-updated-date></span></p>
+</div>
+</footer>
+<button class="floating-btn chat-btn" id=chat-btn aria-label="Ask me anything">
+<span class=chat-btn-icon style=font-weight:800;letter-spacing:1.2px>AI</span>
+</button>
+<button class="floating-btn cv-btn" id=view-cv-btn aria-label="View Interactive CV" title="Open Interactive CV">
+<i class="fas fa-eye"></i>
+</button>
+<button class=share-btn id=share-btn aria-label="Share portfolio">
+<i class="fas fa-share-alt"></i>
+</button>
+<button class=back-to-top id=back-to-top aria-label="Back to top">
+<i class="fas fa-arrow-up"></i>
+</button>
+<div id=chat-widget class=chat-widget aria-hidden=true>
+<div class=chat-header>
+<div class=chat-header-info>
+<div class=chat-avatar>
+<img src=./assets/robot.jpg width=42 style=border-radius:10px alt="AI assistant">
+</div>
+<div>
+<h3 data-i18n=chat.title>Ask me anything</h3>
+<span class=chat-status><span class=status-dot></span> <span data-i18n=chat.online>Online</span></span>
+</div>
+</div>
+<button class=chat-close id=chat-close aria-label="Close chat">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class=chat-messages id=chat-messages>
+<div class="chat-message bot">
+<div class=message-avatar><span class=chat-btn-icon style=font-weight:800;letter-spacing:1.2px>AI</span></div>
+<div class=message-bubble>
+<div class="message-content markdown"><p id=chat-welcome-text data-i18n=chat.welcome>Hi! I'm Hanine's AI assistant. Ask me anything about his background, projects, skills, or Beez AI.</p></div>
+<span class=message-time id=chat-welcome-time data-i18n=chat.justNow>Just now</span>
+</div>
+</div>
+<div class=chat-suggestions id=chat-suggestions>
+<button class=suggestion-chip data-question="What is Beez AI?" data-i18n=chat.s1>What is Beez AI?</button>
+<button class=suggestion-chip data-question="Tell me about your skills" data-i18n=chat.s2>Your skills</button>
+<button class=suggestion-chip data-question="What are you currently working on?" data-i18n=chat.s3>Current work</button>
+</div>
+</div>
+<div class=chat-input-area>
+<div class=chat-input-wrapper>
+<input id=chat-input placeholder="Type your question..." autocomplete=off maxlength=500 data-i18n-placeholder=chat.placeholder>
+<button id=chat-send aria-label="Send message" disabled>
+<i class="fas fa-paper-plane"></i>
+</button>
+</div>
+<p class=chat-disclaimer data-i18n=chat.disclaimer>AI responses powered by Groq • May contain errors</p>
+</div>
+</div>
+<script src=./script.js defer></script>
+<script type=application/ld+json>{
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Rouibah Hanine",
@@ -720,9 +600,6 @@
     "ProtoMarket II National Winner",
     "Economic Enterprise Project Certificate Holder (Decree 1275)"
   ]
-}
-</script>
-
+}</script>
 </body>
-
 </html>
