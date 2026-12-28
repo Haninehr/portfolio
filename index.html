@@ -537,43 +537,36 @@ Graduated in Intelligent Computer Systems Engineering (ISII) with sustained acad
 <button class=back-to-top id=back-to-top aria-label="Back to top">
 <i class="fas fa-arrow-up"></i>
 </button>
-<div id=chat-widget class=chat-widget aria-hidden=true>
-<div class=chat-header>
-<div class=chat-header-info>
-<div class=chat-avatar>
-<img src=./assets/robot.jpg width=42 style=border-radius:10px alt="AI assistant">
-</div>
-<div>
-<h3 data-i18n=chat.title>Ask me anything</h3>
-<span class=chat-status><span class=status-dot></span> <span data-i18n=chat.online>Online</span></span>
+<div id=chat-widget class=cw-window aria-hidden=true role=dialog aria-label="AI Portfolio Assistant">
+<div class=cw-header>
+<div class=cw-header-profile>
+<img src=./assets/me.jpg alt="Rouibah Hanine" class=cw-header-avatar>
+<div class=cw-header-meta>
+<h3 class=cw-header-name id=cw-name>Rouibah Hanine</h3>
+<p class=cw-header-role id=cw-role>AI Portfolio Assistant</p>
 </div>
 </div>
-<button class=chat-close id=chat-close aria-label="Close chat">
-<i class="fas fa-times"></i>
+<div class=cw-header-actions>
+<button type=button class="cw-icon-btn cw-expand-btn" id=cw-expand title="Expand window" aria-label="Expand window">
+<svg viewBox="0 0 24 24" width=14 height=14 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1=21 y1=3 x2=14 y2=10 /><line x1=3 y1=21 x2=10 y2=14 /></svg>
+</button>
+<button type=button class=cw-icon-btn id=cw-reset title="New conversation" aria-label="New conversation" disabled>
+<svg viewBox="0 0 24 24" width=14 height=14 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+</button>
+<button type=button class=cw-icon-btn id=chat-close title="Close chat" aria-label="Close chat">
+<svg viewBox="0 0 24 24" width=16 height=16 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><line x1=18 y1=6 x2=6 y2=18 /><line x1=6 y1=6 x2=18 y2=18 /></svg>
 </button>
 </div>
-<div class=chat-messages id=chat-messages>
-<div class="chat-message bot">
-<div class=message-avatar><span class=chat-btn-icon style=font-weight:800;letter-spacing:1.2px>AI</span></div>
-<div class=message-bubble>
-<div class="message-content markdown"><p id=chat-welcome-text data-i18n=chat.welcome>Hi! I'm Hanine's AI assistant. Ask me anything about his background, projects, skills, or Beez AI.</p></div>
-<span class=message-time id=chat-welcome-time data-i18n=chat.justNow>Just now</span>
 </div>
-</div>
-<div class=chat-suggestions id=chat-suggestions>
-<button class=suggestion-chip data-question="What is Beez AI?" data-i18n=chat.s1>What is Beez AI?</button>
-<button class=suggestion-chip data-question="Tell me about your skills" data-i18n=chat.s2>Your skills</button>
-<button class=suggestion-chip data-question="What are you currently working on?" data-i18n=chat.s3>Current work</button>
-</div>
-</div>
-<div class=chat-input-area>
-<div class=chat-input-wrapper>
-<input id=chat-input placeholder="Type your question..." autocomplete=off maxlength=500 data-i18n-placeholder=chat.placeholder>
-<button id=chat-send aria-label="Send message" disabled>
-<i class="fas fa-paper-plane"></i>
+<div class=cw-messages id=chat-messages></div>
+<div class=cw-footer>
+<div class=cw-input-wrap>
+<textarea id=chat-input class=cw-textarea rows=1 maxlength=800 placeholder="Type your message..." autocomplete=off></textarea>
+<button type=button id=chat-send class=cw-send-btn aria-label="Send message" title="Send message" disabled>
+<svg viewBox="0 0 24 24" width=16 height=16 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><line x1=12 y1=19 x2=12 y2=5 /><polyline points="5 12 12 5 19 12"/></svg>
 </button>
 </div>
-<p class=chat-disclaimer data-i18n=chat.disclaimer>AI responses powered by Groq • May contain errors</p>
+<p class=cw-disclaimer id=cw-disclaimer>AI assistant · Answers may contain errors</p>
 </div>
 </div>
 <script src=./script.js defer></script>
